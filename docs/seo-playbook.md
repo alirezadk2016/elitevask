@@ -112,3 +112,9 @@ and one per car type (elbil, varebil). Until then: "to check".
   - Windsor.ai is still paused (free plan allows 1 Search Console account, 5 connected).
 - 2026-11-25 (pass 2) — Every city page now answers "Hvad koster bilvask i <by>?" (from 500 kr. exterior / 800 kr. whole car, small car, free travel, link to /priser). Pages that did not mention the vaskehal alternative got "Hvorfor ikke bare en vaskehal i <by>?": 1–3 L of water vs ~140 L (Miljøstyrelsen). EN versions were added too. City pages are now 531–758 words. Mak audit: 0 issues; EN scan clean; sitemap lastmod bumped.
   - Owner-only levers that remain: Google reviews (Hillerød and Næstved first), Krak and De Gule Sider listings, Request indexing for the city pages, and the Windsor fix so Search Console can be read.
+- 2026-12-07 — Bug and security pass:
+  - Upgraded next 16.3.8 → 16.4.6 (fixes critical advisories incl. RCE in image optimisation and `use cache`), nodemailer → 10.6.4 (address-parser fixes), undici/cross-spawn via audit fix, and zod pinned to 4.6.7 via overrides. `npm audit`: 0 vulnerabilities.
+  - Admin uploads now accept only JPG/PNG/WebP/GIF/AVIF ≤ 15 MB with a sanitised file name. The multipart `type` is restricted to gallery/beforeafter, and caption/album are length-bounded.
+  - The health endpoint no longer reveals secret lengths.
+  - All suites pass on the new version (booking, cancel link, admin API, 24-page Mak audit, EN scan, admin UI).
+  - SEO: no on-page change. The 25 Nov edits need time and GSC is unreadable (Windsor paused: 5 GSC accounts on the free plan).

@@ -490,7 +490,7 @@ export default function AdminPanel() {
       setUploadProgress(null);
       if (authFailed(xhr.status)) return;
       if (data.ok) { addToast("ok", "Uploadet!"); setCaptionInput(""); fetchContent(type); }
-      else addToast("err", data.error || "Upload fejlede");
+      else addToast("err", data.message || data.error || "Upload fejlede");
     };
     xhr.onerror = () => { setUploadProgress(null); addToast("err", "Netværksfejl"); };
     xhr.open("POST", "/api/admin/content");
@@ -552,7 +552,7 @@ export default function AdminPanel() {
         if (baBeforeRef.current) baBeforeRef.current.value = "";
         if (baAfterRef.current) baAfterRef.current.value = "";
         fetchContent("beforeafter");
-      } else addToast("err", data.error || "Upload fejlede");
+      } else addToast("err", data.message || data.error || "Upload fejlede");
     } catch { addToast("err", "Netværksfejl"); }
     finally { setBaLoading(false); }
   }

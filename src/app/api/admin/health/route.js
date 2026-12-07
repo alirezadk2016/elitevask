@@ -14,7 +14,7 @@ export async function GET(request) {
   const smtpPort = parseInt(process.env.SMTP_PORT || '465', 10);
   results.smtp = {
     SMTP_USER: smtpUser || '❌ NOT SET',
-    SMTP_PASS: smtpPass ? `✅ set (${smtpPass.length} chars)` : '❌ NOT SET',
+    SMTP_PASS: smtpPass ? "✅ set" : '❌ NOT SET',
     SMTP_HOST: smtpHost,
     SMTP_PORT: smtpPort,
     sender_expected: 'booking@elite-vask.dk',
@@ -26,7 +26,7 @@ export async function GET(request) {
   const kvToken = process.env.KV_REST_API_TOKEN  || process.env.STORAGE_KV_REST_API_TOKEN;
   results.kv = {
     KV_REST_API_URL:   kvUrl   ? `✅ set (${kvUrl.slice(0, 30)}...)` : '❌ NOT SET',
-    KV_REST_API_TOKEN: kvToken ? `✅ set (${kvToken.length} chars)`  : '❌ NOT SET',
+    KV_REST_API_TOKEN: kvToken ? "✅ set"  : '❌ NOT SET',
   };
 
   if (kvUrl && kvToken) {
@@ -61,7 +61,7 @@ export async function GET(request) {
   }
 
   // Env check
-  results.admin = { ADMIN_SECRET: `✅ set (${(process.env.ADMIN_SECRET || '').length} chars)` };
+  results.admin = { ADMIN_SECRET: "✅ set" };
   results.site  = { NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || '⚠️ not set (will derive from request)' };
 
   return Response.json(results, { status: 200 });

@@ -54,6 +54,26 @@ export async function GET(req) {
 }
 
 // POST /api/admin/content — add item or update prices
+
+// Uploads: only real images, bounded size, and a safe file name. Without this
+// an admin upload could put an .html/.svg (script-capable) file on the public
+// blob domain, and the raw client file name went straight into the path.
+const UPLOAD_TYPES = new Map([['image/jpeg', 'jpg'], ['image/png', 'png'], ['image/webp', 'webp'], ['image/gif', 'gif'], ['image/avif', 'avif']]);
+const UPLOAD_MAX = 15 * 1024 * 1024;
+function checkUpload(file) {
+  if (!file || typeof file === 'string') return 'no_file';
+  if (!UPLOAD_TYPES.has(file.type)) return 'bad_type';
+  if (!file.size || file.size > UPLOAD_MAX) return 'too_large';
+  return null;
+}
+function safeName(file, tag) {
+  const base = String(file.name || 'billede').replace(/\.[^.]*$/, '').normalize('NFKD')
+    .replace(/[^a-zA-Z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'billede';
+  return `${Date.now()}-${tag ? tag + '-' : ''}${base}.${UPLOAD_TYPES.get(file.type)}`;
+}
+const UPLOAD_ERR = { no_file: 'Vælg en fil.', bad_type: 'Kun billeder (JPG, PNG, WebP, GIF, AVIF) kan uploades.', too_large: 'Filen er for stor (maks. 15 MB).' };
+const uploadError = (code) => Response.json({ error: code, message: UPLOAD_ERR[code] }, { status: 400 });
+
 export async function POST(req) {
   if (!authorized(req)) return Response.json({ error: 'unauthorized' }, { status: 401 });
 
@@ -63,15 +83,18 @@ export async function POST(req) {
   if (contentType.includes('multipart/form-data')) {
     const form = await req.formData();
     const type = form.get('type') || 'gallery';
+    if (type !== 'gallery' && type !== 'beforeafter') return Response.json({ error: 'invalid_type' }, { status: 400 });
 
     // Before/after pair: two files (before + after)
     if (type === 'beforeafter') {
       const beforeFile = form.get('before');
       const afterFile = form.get('after');
-      const caption = form.get('caption') || '';
+      const caption = String(form.get('caption') || '').slice(0, 200);
       if (!beforeFile || !afterFile) return Response.json({ error: 'need_two_files' }, { status: 400 });
-      const b = await put(`elite-vask/beforeafter/${Date.now()}-b-${beforeFile.name}`, beforeFile, { access: 'public' });
-      const a = await put(`elite-vask/beforeafter/${Date.now()}-a-${afterFile.name}`, afterFile, { access: 'public' });
+      const badBa = checkUpload(beforeFile) || checkUpload(afterFile);
+      if (badBa) return uploadError(badBa);
+      const b = await put(`elite-vask/beforeafter/${safeName(beforeFile, 'b')}`, beforeFile, { access: 'public' });
+      const a = await put(`elite-vask/beforeafter/${safeName(afterFile, 'a')}`, afterFile, { access: 'public' });
       const baItem = {
         id: randomUUID(),
         before: b.url,
@@ -88,12 +111,13 @@ export async function POST(req) {
 
     // File upload via Vercel Blob (gallery)
     const file = form.get('file');
-    const caption = form.get('caption') || '';
-    const album = form.get('album') || '';
+    const caption = String(form.get('caption') || '').slice(0, 200);
+    const album = String(form.get('album') || '').trim().slice(0, 60);
 
-    if (!file) return Response.json({ error: 'no_file' }, { status: 400 });
+    const bad = checkUpload(file);
+    if (bad) return uploadError(bad);
 
-    const blob = await put(`elite-vask/${type}/${Date.now()}-${file.name}`, file, {
+    const blob = await put(`elite-vask/${type}/${safeName(file)}`, file, {
       access: 'public',
     });
 
