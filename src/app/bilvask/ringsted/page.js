@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CityCta from "@/components/CityCta";
 import Bi from "@/components/Bi";
 import RelatedLinks from "@/components/RelatedLinks";
 import CityProcess from "@/components/CityProcess";
@@ -35,6 +36,7 @@ export default function BilvaskRingsted() {
         <p className="guide-lead">
           Elite Vask tilbyder professionel mobil dampvask i Ringsted og Ringsted Kommune. Vi kører direkte til din adresse – hjemme, på arbejdet eller ved sommerhuset – og leverer en grundig, skånsom bilvask med professionelt udstyr.
         </p>
+        <CityCta lang="da" />
 
         <h2>Bilvask i Ringsted – uden at du behøver flytte dig</h2>
         <p>
@@ -105,6 +107,7 @@ export default function BilvaskRingsted() {
         <p className="guide-lead">
           Elite Vask offers professional mobile steam washing in Ringsted and Ringsted Municipality. We drive straight to your address – at home, at work or at the summer house – and deliver a thorough, gentle car wash with professional equipment.
         </p>
+        <CityCta lang="en" />
 
         <h2>Car wash in Ringsted – without you having to move</h2>
         <p>

@@ -118,3 +118,8 @@ and one per car type (elbil, varebil). Until then: "to check".
   - The health endpoint no longer reveals secret lengths.
   - All suites pass on the new version (booking, cancel link, admin API, 24-page Mak audit, EN scan, admin UI).
   - SEO: no on-page change. The 25 Nov edits need time and GSC is unreadable (Windsor paused: 5 GSC accounts on the free plan).
+- 2026-12-10 — Web-designer skill quality pass (375 px, focus ring, reduced motion, labels, tap targets, CTA above the fold):
+  - The city pages and /klargoering-af-bil had no booking or call action on the first mobile screen (the first button sat at the very bottom). Added a CityCta row under the lead on all 11 pages, DA and EN: "Se priser og book" and "Ring +45 24 44 03 21", ≥44 px tall.
+  - Raised the font size of unreadably small text: logo tagline 8.5 → 10 px, before/after labels 8.5/9.5 → 10/10.5 px, package badge 9.5 → 10.5 px.
+  - No action needed on "images without width/height": the CSS fixes their size or aspect ratio, so there is no layout shift.
+  - All suites pass.

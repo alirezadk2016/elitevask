@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CityCta from "@/components/CityCta";
 import Bi from "@/components/Bi";
 import RelatedLinks from "@/components/RelatedLinks";
 import CityProcess from "@/components/CityProcess";
@@ -39,6 +40,7 @@ export default async function BilvaskRoskilde() {
         <p className="guide-lead">
           Elite Vask tilbyder professionel mobil dampvask i Roskilde og hele Roskilde Kommune. Vi kører direkte til din adresse med alt udstyr og leverer en grundig bilvask – uden at du behøver flytte dig.
         </p>
+        <CityCta lang="da" />
 
         <h2>Bilvask i Roskilde – vi kører til dig</h2>
         <p>
@@ -96,6 +98,7 @@ export default async function BilvaskRoskilde() {
         <p className="guide-lead">
           Elite Vask offers professional mobile steam washing in Roskilde and across Roskilde Municipality. We drive straight to your address with all the equipment and deliver a thorough car wash – without you having to go anywhere.
         </p>
+        <CityCta lang="en" />
 
         <h2>Car wash in Roskilde – we come to you</h2>
         <p>

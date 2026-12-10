@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CityCta from "@/components/CityCta";
 import Bi from "@/components/Bi";
 import RelatedLinks from "@/components/RelatedLinks";
 import JsonLd from "@/components/JsonLd";
@@ -52,6 +53,7 @@ export default function KlargoeringAfBil() {
             <p className="guide-lead">
               Klargøring af bil betyder, at bilen bliver gjort grundigt ren indvendigt og udvendigt, så den står skarpt, når den skal sælges, fotograferes eller afleveres. Elite Vask kommer til din adresse og damprenser bilen på stedet – fra 800 kr., med gratis kørsel, og du betaler først, når bilen er ren.
             </p>
+        <CityCta lang="da" />
 
             <h2>Hvad indgår i klargøringen?</h2>
             <ul>
@@ -104,6 +106,7 @@ export default function KlargoeringAfBil() {
             <p className="guide-lead">
               Car preparation means the car is cleaned thoroughly inside and out, so it looks its best when it is sold, photographed or returned. Elite Vask comes to your address and steam-cleans the car on the spot – from 800 kr., with free travel, and you only pay once the car is clean.
             </p>
+        <CityCta lang="en" />
 
             <h2>What is included?</h2>
             <ul>

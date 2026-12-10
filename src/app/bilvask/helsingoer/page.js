@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CityCta from "@/components/CityCta";
 import Bi from "@/components/Bi";
 import RelatedLinks from "@/components/RelatedLinks";
 import CityProcess from "@/components/CityProcess";
@@ -39,6 +40,7 @@ export default async function BilvaskHelsingoer() {
         <p className="guide-lead">
           Elite Vask tilbyder mobil dampvask i hele Helsingør Kommune – fra Espergærde og Snekkersten i syd til Hornbæk og Ålsgårde på Nordkysten. Vi kommer til din adresse med alt udstyr og efterlader bilen skinnende ren.
         </p>
+        <CityCta lang="da" />
 
         <h2>Havluft og sund-salt slider på lakken</h2>
         <p>
@@ -93,6 +95,7 @@ export default async function BilvaskHelsingoer() {
         <p className="guide-lead">
           Elite Vask offers mobile steam washing throughout Helsingør Municipality – from Espergærde and Snekkersten in the south to Hornbæk and Ålsgårde on the North Coast. We come to your address with all the equipment and leave the car sparkling clean.
         </p>
+        <CityCta lang="en" />
 
         <h2>Sea air and salt from the Øresund wear down the paint</h2>
         <p>

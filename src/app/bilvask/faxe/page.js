@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CityCta from "@/components/CityCta";
 import Bi from "@/components/Bi";
 import RelatedLinks from "@/components/RelatedLinks";
 import CityProcess from "@/components/CityProcess";
@@ -39,6 +40,7 @@ export default async function BilvaskFaxe() {
         <p className="guide-lead">
           I Faxe Kommune er afstanden til nærmeste kvalitetsvaskehal ofte lang. Elite Vask vender det om: Vi kører til dig – i Faxe, Haslev, Faxe Ladeplads, Karise og Rønnede – og leverer en professionel dampvask på din adresse, mens du laver noget andet.
         </p>
+        <CityCta lang="da" />
 
         <h2>Landevej, grus og landbrugsstøv</h2>
         <p>
@@ -91,6 +93,7 @@ export default async function BilvaskFaxe() {
         <p className="guide-lead">
           In Faxe Municipality, the nearest quality car wash is often a long way off. Elite Vask turns that around: we drive to you – in Faxe, Haslev, Faxe Ladeplads, Karise and Rønnede – and deliver a professional steam wash at your address while you get on with something else.
         </p>
+        <CityCta lang="en" />
 
         <h2>Country roads, gravel and farm dust</h2>
         <p>

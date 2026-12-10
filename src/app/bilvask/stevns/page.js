@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CityCta from "@/components/CityCta";
 import Bi from "@/components/Bi";
 import RelatedLinks from "@/components/RelatedLinks";
 import CityProcess from "@/components/CityProcess";
@@ -39,6 +40,7 @@ export default async function BilvaskStevns() {
         <p className="guide-lead">
           Bor du i Stevns Kommune og mangler en professionel bilvask, uden at skulle køre til en vaskehal? Elite Vask kommer til dig – i Store Heddinge, Strøby Egede, Hårlev, Rødvig og alle landsbyerne imellem – og dampvasker bilen direkte i din indkørsel.
         </p>
+        <CityCta lang="da" />
 
         <h2>Bilvask ved kysten – salt kræver noget ekstra</h2>
         <p>
@@ -91,6 +93,7 @@ export default async function BilvaskStevns() {
         <p className="guide-lead">
           Do you live in Stevns Municipality and need a professional car wash without having to drive to an automatic car wash? Elite Vask comes to you – in Store Heddinge, Strøby Egede, Hårlev, Rødvig and all the villages in between – and steam washes your car right on your driveway.
         </p>
+        <CityCta lang="en" />
 
         <h2>Car washing on the coast – salt needs extra care</h2>
         <p>

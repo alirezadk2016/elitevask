@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CityCta from "@/components/CityCta";
 import Bi from "@/components/Bi";
 import RelatedLinks from "@/components/RelatedLinks";
 import CityProcess from "@/components/CityProcess";
@@ -35,6 +36,7 @@ export default function BilvaskNaestved() {
         <p className="guide-lead">
           Elite Vask tilbyder mobil dampvask i Næstved og hele Næstved Kommune. Vi kører ud til dig med professionelt udstyr og vasker din bil på stedet – du behøver hverken køre nogen steder hen eller vente i kø.
         </p>
+        <CityCta lang="da" />
 
         <h2>Bilvask i Næstved – vi kommer til dig</h2>
         <p>
@@ -109,6 +111,7 @@ export default function BilvaskNaestved() {
         <p className="guide-lead">
           Elite Vask offers mobile steam washing in Næstved and across Næstved Municipality. We come to you with professional equipment and wash your car on the spot – you don&apos;t need to drive anywhere or wait in a queue.
         </p>
+        <CityCta lang="en" />
 
         <h2>Car wash in Næstved – we come to you</h2>
         <p>

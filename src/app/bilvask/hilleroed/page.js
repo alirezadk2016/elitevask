@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CityCta from "@/components/CityCta";
 import Bi from "@/components/Bi";
 import RelatedLinks from "@/components/RelatedLinks";
 import CityProcess from "@/components/CityProcess";
@@ -39,6 +40,7 @@ export default async function BilvaskHilleroed() {
         <p className="guide-lead">
           Pendler du fra Hillerød, eller har du bare bedre ting at bruge lørdagen på end en vaskehal? Elite Vask dampvasker din bil, mens den holder i indkørslen eller på parkeringspladsen ved arbejdet – i Hillerød by, Skævinge, Gørløse og Nødebo.
         </p>
+        <CityCta lang="da" />
 
         <h2>Vask bilen, mens du er på arbejde</h2>
         <p>
@@ -97,6 +99,7 @@ export default async function BilvaskHilleroed() {
         <p className="guide-lead">
           Do you commute from Hillerød, or do you simply have better things to do with your Saturday than visit an automatic car wash? Elite Vask steam washes your car while it is parked in the driveway or in the car park at work – in Hillerød town, Skævinge, Gørløse and Nødebo.
         </p>
+        <CityCta lang="en" />
 
         <h2>Get the car washed while you are at work</h2>
         <p>

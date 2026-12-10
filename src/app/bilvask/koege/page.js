@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CityCta from "@/components/CityCta";
 import Bi from "@/components/Bi";
 import RelatedLinks from "@/components/RelatedLinks";
 import CityProcess from "@/components/CityProcess";
@@ -39,6 +40,7 @@ export default async function BilvaskKoege() {
         <p className="guide-lead">
           Leder du efter en professionel bilvask i Køge, der kommer til dig? Elite Vask tilbyder mobil dampvask i hele Køge Kommune – vi kører ud til din adresse og vasker bilen på stedet med professionelt udstyr.
         </p>
+        <CityCta lang="da" />
 
         <h2>Mobil bilvask i Køge – praktisk og professionelt</h2>
         <p>
@@ -98,6 +100,7 @@ export default async function BilvaskKoege() {
         <p className="guide-lead">
           Looking for a professional car wash in Køge that comes to you? Elite Vask offers mobile steam washing across Køge Municipality – we drive to your address and wash the car on the spot with professional equipment.
         </p>
+        <CityCta lang="en" />
 
         <h2>Mobile car wash in Køge – practical and professional</h2>
         <p>

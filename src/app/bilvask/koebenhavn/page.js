@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CityCta from "@/components/CityCta";
 import Bi from "@/components/Bi";
 import RelatedLinks from "@/components/RelatedLinks";
 import CityProcess from "@/components/CityProcess";
@@ -39,6 +40,7 @@ export default async function BilvaskKoebenhavn() {
         <p className="guide-lead">
           Har du brug for en professionel bilvask i København, men har ikke tid til at stå i kø ved en tunnelvask? Elite Vask kører direkte til din adresse – hjemme, på arbejdet eller ved parkeringspladsen – og leverer en grundig mobil dampvask, mens du passer dit.
         </p>
+        <CityCta lang="da" />
 
         <h2>Hvorfor vælge mobil bilvask i København?</h2>
         <p>
@@ -117,6 +119,7 @@ export default async function BilvaskKoebenhavn() {
         <p className="guide-lead">
           Need a professional car wash in Copenhagen but don&apos;t have time to queue at a tunnel wash? Elite Vask drives straight to your address – at home, at work or in the car park – and delivers a thorough mobile steam wash while you get on with your day.
         </p>
+        <CityCta lang="en" />
 
         <h2>Why choose a mobile car wash in Copenhagen?</h2>
         <p>

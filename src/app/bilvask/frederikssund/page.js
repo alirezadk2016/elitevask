@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CityCta from "@/components/CityCta";
 import Bi from "@/components/Bi";
 import RelatedLinks from "@/components/RelatedLinks";
 import CityProcess from "@/components/CityProcess";
@@ -39,6 +40,7 @@ export default async function BilvaskFrederikssund() {
         <p className="guide-lead">
           Elite Vask kører i hele Frederikssund Kommune – Frederikssund by, Slangerup, Skibby og Jægerspris. Vi dampvasker bilen på din adresse med professionelt udstyr, og du betaler først, når du har set resultatet.
         </p>
+        <CityCta lang="da" />
 
         <h2>Fjordluft og efterårsføre</h2>
         <p>
@@ -93,6 +95,7 @@ export default async function BilvaskFrederikssund() {
         <p className="guide-lead">
           Elite Vask covers all of Frederikssund Municipality – Frederikssund town, Slangerup, Skibby and Jægerspris. We steam wash your car at your address with professional equipment, and you only pay once you have seen the result.
         </p>
+        <CityCta lang="en" />
 
         <h2>Fjord air and autumn roads</h2>
         <p>
