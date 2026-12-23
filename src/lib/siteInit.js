@@ -870,26 +870,32 @@ function submitBooking(cb){
   }).catch(function(){cb(LANG==='da'?'Netværksfejl. Ring venligst til os på +45 24 44 03 21.':'Network error. Please call us on +45 24 44 03 21.');});
 }
 
-/* ====== #vaelg: arrival from other pages + clean address ====== */
+/* ====== In-page anchors: arrival from other pages + clean address ====== */
 // The city pages, prices, contact, gallery and the seasonal badge link to
-// "/#vaelg". Landing there dropped visitors mid-page (on phones without the
-// header, so it looked like a broken page) and kept "#vaelg" in the address,
-// so a reload or a shared link opened mid-page too. Arriving with #vaelg now
-// shows the normal home page from the top with the booking guide open (its
-// first step is choosing the car, with prices). In-page "Se priser" links
-// still scroll down; the hash is dropped afterwards.
+// "/#vaelg"; the logo links to "#top", the footer to "#arbejde"/"#anmeldelser".
+// Landing on "/#vaelg" dropped visitors mid-page (on phones without the
+// header, so it looked like a broken page), and every in-page link left its
+// "#…" in the address, so a reload or a shared link opened mid-page too.
+// Now: arriving with #vaelg shows the home page from the top with the booking
+// guide open (its first step is choosing the car, with prices); any other
+// in-page link scrolls as before and the "#…" is dropped from the address.
 (function(){
+  var KEEP={'#indhold':1};   // skip-link: leave the accessibility jump alone
   function cleanHash(){
-    if(location.hash==='#vaelg'){try{history.replaceState(history.state,'',location.pathname+location.search);}catch(e){}}
+    if(location.hash&&!KEEP[location.hash]){try{history.replaceState(history.state,'',location.pathname+location.search);}catch(e){}}
   }
   if(location.hash==='#vaelg'){
     cleanHash();
     setTimeout(function(){window.scrollTo(0,0);openWiz();},60);
+  }else if(location.hash==='#top'){
+    cleanHash();
+  }else if(location.hash&&!KEEP[location.hash]){
+    setTimeout(cleanHash,900);   // let the browser finish scrolling to the section first
   }
-  window.addEventListener('hashchange',function(){if(location.hash==='#vaelg')setTimeout(cleanHash,800);},{signal:__sig});
+  window.addEventListener('hashchange',function(){setTimeout(cleanHash,800);},{signal:__sig});
   document.addEventListener('click',function(e){
-    var a=e.target&&e.target.closest&&e.target.closest('a[href="#vaelg"]');
-    if(a)setTimeout(cleanHash,800);
+    var a=e.target&&e.target.closest&&e.target.closest('a[href^="#"]');
+    if(a&&!KEEP[a.getAttribute('href')])setTimeout(cleanHash,800);
   },{signal:__sig});
 })();
 

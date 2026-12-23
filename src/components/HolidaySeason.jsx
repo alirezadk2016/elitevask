@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLang } from "@/lib/useLang";
@@ -19,72 +19,127 @@ import { CAMPAIGN, campaignActive, cphToday } from "@/lib/campaign";
 const DANISH_MONTHS = ["januar", "februar", "marts", "april", "maj", "juni", "juli", "august", "september", "oktober", "november", "december"];
 const EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-// Snow made of CSS-animated flakes: the browser runs the movement on the
-// compositor (GPU), so the page's main thread does no per-frame work — unlike
-// a canvas redrawn from JavaScript. Each flake combines a slow fall with a
-// gentle sway; size, opacity, speed and drift come from a depth value so far
-// flakes are small, faint and slow and near ones larger and quicker.
-function makeFlakes(count) {
-  const out = [];
-  for (let i = 0; i < count; i++) {
-    const z = Math.pow(Math.random(), 1.5);         // mostly far away
-    const near = z > 0.93;                          // a few big soft ones
-    const fall = 24 - z * 14 + Math.random() * 5;   // seconds per screen height
-    out.push({
-      x: Math.random() * 100,                       // vw
-      size: Math.round((3 + z * 9) * (near ? 1.7 : 1) * 10) / 10,
-      a: Math.round((0.42 + z * 0.48 + Math.random() * 0.08) * (near ? 0.75 : 1) * 100) / 100,
-      fall: Math.round(fall * 10) / 10,
-      delay: Math.round(Math.random() * fall * 10) / 10,   // negative: already falling
-      drift: Math.round(10 + z * 50 + Math.random() * 20), // px of wind over the fall
-      sway: Math.round(6 + z * 16 + Math.random() * 6),
-      swayDur: Math.round((3 + Math.random() * 3.5) * 10) / 10,
-      swayDelay: Math.round(Math.random() * 6 * 10) / 10,
-    });
-  }
-  return out;
+// Snow drawn on one canvas with a simple physical model, so it reads as real
+// snowfall rather than dots on a loop:
+//  - depth of field: many tiny sharp flakes far away, fewer soft mid ones,
+//    and a few large out-of-focus "bokeh" flakes close to the camera;
+//  - one shared, gusting wind that near flakes feel more than far ones;
+//  - each flake meanders on its own irregular path (two random sine
+//    velocities, integrated) and flutters slightly in speed.
+// Pre-rendered sprites keep the per-frame cost to a few drawImage calls; it
+// starts after load + idle, pauses in background tabs, and is not rendered at
+// all for visitors who ask for reduced motion.
+function sprite(core, mid, edge) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const g = c.getContext("2d");
+  const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, "rgba(255,255,255,1)");
+  gr.addColorStop(core, "rgba(255,255,255,0.92)");
+  gr.addColorStop(mid, "rgba(240,247,255,0.35)");
+  gr.addColorStop(edge, "rgba(240,247,255,0)");
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 64, 64);
+  return c;
 }
 
 function Snow() {
-  const [flakes, setFlakes] = useState(null);
+  const ref = useRef(null);
   useEffect(() => {
-    let timer = 0, idle = 0;
-    // Start only after the page has loaded and settled, so the snow never
-    // competes with the first paint or the booking scripts.
+    const canvas = ref.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const SHARP = sprite(0.32, 0.55, 0.7);   // distant: crisp speck
+    const SOFT = sprite(0.18, 0.5, 0.85);    // middle distance
+    const BOKEH = sprite(0.05, 0.4, 1);      // close to the camera, out of focus
+    let w = 0, h = 0, flakes = [], raf = 0, last = 0, started = 0, drawn = 0, time = 0;
+    let startTimer = 0, idle = 0, minFrame = 16;
+
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const make = (anywhere) => {
+      const z = Math.pow(Math.random(), 1.4);            // 0 far … 1 near
+      const bokeh = z > 0.9;
+      const r = bokeh ? rnd(6, 13) : 1.0 + z * 2.8 + Math.random() * 0.6;
+      return {
+        z, bokeh, r,
+        img: bokeh ? BOKEH : z > 0.45 ? SOFT : SHARP,
+        x: rnd(-60, w + 60),
+        y: anywhere ? rnd(-20, h) : rnd(-60, -10),
+        vy: 20 + Math.pow(z, 1.3) * 105 + Math.random() * 12,   // px/s
+        a: bokeh ? rnd(0.16, 0.32) : rnd(0.65, 0.95) * (0.8 + z * 0.25),
+        f1: rnd(0.25, 0.9), p1: rnd(0, 6.3), a1: rnd(6, 18) * (0.4 + z),
+        f2: rnd(0.9, 2.2), p2: rnd(0, 6.3), a2: rnd(2, 7) * (0.4 + z),
+        f3: rnd(0.6, 1.6), p3: rnd(0, 6.3),
+      };
+    };
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      canvas.style.width = w + "px"; canvas.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const phone = w < 768;
+      minFrame = phone ? 24 : 15;                          // ~40 fps phone, ~60 desktop
+      const target = Math.round(Math.min(phone ? 80 : 170, Math.max(phone ? 62 : 45, (w * h) / 8500)));
+      while (flakes.length < target) flakes.push(make(true));
+      flakes.length = target;
+    };
+    const frame = (t) => {
+      raf = requestAnimationFrame(frame);
+      if (t - drawn < minFrame) return;
+      drawn = t;
+      if (!started) started = t;
+      if (!last) last = t;
+      const dt = Math.min(0.05, (t - last) / 1000);
+      last = t;
+      time += dt;
+      // Shared, gusting breeze (incommensurate sines ≈ smooth noise).
+      const wind = 7 + 13 * Math.sin(time * 0.13) + 7 * Math.sin(time * 0.31 + 1.7) + 4 * Math.sin(time * 0.71 + 0.4);
+      const fade = Math.min(1, (t - started) / 2500);
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        const vx = wind * (0.3 + f.z * 1.1)
+          + f.a1 * Math.sin(f.f1 * time + f.p1)
+          + f.a2 * Math.sin(f.f2 * time + f.p2);
+        f.x += vx * dt;
+        f.y += f.vy * (1 + 0.14 * Math.sin(f.f3 * time + f.p3)) * dt;
+        if (f.y - f.r * 3 > h) Object.assign(f, make(false));
+        if (f.x > w + 70) f.x -= w + 140;
+        else if (f.x < -70) f.x += w + 140;
+        const d = f.r * (f.bokeh ? 3 : 3.2);
+        ctx.globalAlpha = f.a * fade;
+        ctx.drawImage(f.img, f.x - d / 2, f.y - d / 2, d, d);
+      }
+      ctx.globalAlpha = 1;
+    };
+    const onVis = () => {
+      if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
+      else if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
+    };
     const begin = () => {
-      timer = setTimeout(() => {
+      startTimer = setTimeout(() => {
         const go = () => {
-          const phone = window.innerWidth < 768;
-          setFlakes(makeFlakes(phone ? 34 : 70));
+          resize();
+          raf = requestAnimationFrame(frame);
+          window.addEventListener("resize", resize);
+          document.addEventListener("visibilitychange", onVis);
         };
         if ("requestIdleCallback" in window) idle = window.requestIdleCallback(go, { timeout: 2000 });
         else go();
-      }, 3000);
+      }, 2500);
     };
     if (document.readyState === "complete") begin();
     else window.addEventListener("load", begin, { once: true });
     return () => {
-      clearTimeout(timer);
+      clearTimeout(startTimer);
       if (idle && "cancelIdleCallback" in window) window.cancelIdleCallback(idle);
       window.removeEventListener("load", begin);
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", onVis);
     };
   }, []);
-  if (!flakes) return null;
-  return (
-    <div className="season-snow" aria-hidden="true">
-      {flakes.map((f, i) => (
-        <span
-          key={i}
-          className="sf"
-          style={{ left: `${f.x}vw`, animationDuration: `${f.fall}s`, animationDelay: `-${f.delay}s`, "--drift": `${f.drift}px` }}
-        >
-          <i
-            style={{ width: f.size, height: f.size, opacity: f.a, animationDuration: `${f.swayDur}s`, animationDelay: `-${f.swayDelay}s`, "--sway": `${f.sway}px` }}
-          />
-        </span>
-      ))}
-    </div>
-  );
+  return <canvas ref={ref} className="season-snow" aria-hidden="true" />;
 }
 
 export default function HolidaySeason() {

@@ -65,16 +65,17 @@ Danish is ALWAYS the default language. Every visitor (and every crawler) gets Da
 
 ### Seasonal campaign (snow + discount)
 `src/lib/campaign.js` holds the dates (inclusive, Europe/Copenhagen) and the discount %. While active:
-- `components/HolidaySeason.jsx` (in `layout.js`) shows the snow and the badge. The snow is CSS-animated flakes (compositor/GPU, no per-frame JS) and starts after load. It is not shown on `/admin` or `/portal`, and the snow is skipped under `prefers-reduced-motion`.
+- `components/HolidaySeason.jsx` (in `layout.js`) shows the snow and the badge. The snow is one canvas with a small physical model (depth of field with sharp, soft and bokeh sprites, a shared gusting wind and per-flake meander). It starts after load + idle and pauses in background tabs. It is not shown on `/admin` or `/portal`, and the snow is skipped under `prefers-reduced-motion`.
 - The booking wizard summary (`siteInit.js`) shows the discount line.
 - `/api/book` stores the discounted price, still as a plain `"N kr"` string because the admin statistics strip non-digits. The discount itself goes in `booking.discount`, and both e-mails show a "Nytårsrabat" row.
 
 It switches itself off after `end`. To reuse it, change the dates and the `id`.
 
-### `/#vaelg` links
-City pages, prices, contact, the gallery and the campaign badge link to `/#vaelg`.
-- Arriving on the home page with that hash, `siteInit.js` scrolls to the top, opens the booking guide and drops the hash.
-- In-page `#vaelg` links still scroll to the price section, and the hash is cleaned afterwards.
+### In-page anchor links (`#vaelg`, `#top`, `#arbejde`, `#anmeldelser`)
+City pages, prices, contact, the gallery and the campaign badge link to `/#vaelg`; the logo uses `#top`.
+- Arriving on the home page with `#vaelg`, `siteInit.js` scrolls to the top and opens the booking guide.
+- Every other in-page link still scrolls to its section.
+- In all cases the `#…` is removed from the address afterwards. The `#indhold` skip link is left alone.
 
 ### FAQ/Extras nested format
 Always save and read in nested bilingual format: `{da: "...", en: "..."}`. The admin UI uses flat draft fields (`qDa`, `qEn`, `aDa`, `aEn`) internally then saves nested.
