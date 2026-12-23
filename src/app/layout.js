@@ -8,6 +8,7 @@ import { jsonLdString } from "@/lib/jsonLd";
 import TrustpilotInvite from "@/components/TrustpilotInvite";
 import Bi from "@/components/Bi";
 import SettingsSync from "@/components/SettingsSync";
+import HolidaySeason from "@/components/HolidaySeason";
 import { getSettings } from "@/lib/getSettings";
 import { applySettings } from "@/lib/settings";
 
@@ -129,6 +130,7 @@ export default async function RootLayout({ children }) {
         <main id="indhold" tabIndex={-1}>{children}</main>
         <CookieConsent />
         <SettingsSync settings={settings} />
+        <HolidaySeason />
         <Analytics />
         <GoogleAnalytics />
         <TrustpilotInvite />

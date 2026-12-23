@@ -4,6 +4,7 @@ import { cphEpoch } from '@/lib/cphTime';
 import { buildSlotTimes, carSlotCount, isClosedDay, normalizeHours, DEFAULT_HOURS } from '@/lib/hours';
 import { clientIp } from '@/lib/clientIp';
 import { buildTransport, emailShell, tr, BOOKING_EMAIL, INFO_EMAIL, CONTACT_EMAIL } from '@/lib/mailer';
+import { CAMPAIGN, campaignDiscount } from '@/lib/campaign';
 
 // Known disposable / throwaway email domains – block fake bookings
 const DISPOSABLE_DOMAINS = new Set([
@@ -174,7 +175,7 @@ const DEFAULT_PRICES = {
 };
 const DEFAULT_EXTRA_PRICES = { motor: 400, lak: 300, pleje: 200, haar: 300, saede: 400, barnesaede: 100 };
 
-async function computePrice(carId, pkgId, extraIds) {
+async function computePriceNum(carId, pkgId, extraIds) {
   if (!DEFAULT_PRICES[carId]) return null;
   const pkg = ['hele', 'udv', 'indv', 'guld'].includes(pkgId) ? pkgId : 'hele';
   let prices = DEFAULT_PRICES, extraPrices = DEFAULT_EXTRA_PRICES;
@@ -198,8 +199,9 @@ async function computePrice(carId, pkgId, extraIds) {
     ? extraIds.slice(0, 12).reduce((s, id) => s + (Number(extraPrices[id]) || 0), 0)
     : 0;
   // Travel is free across the service area (driveFee is 0 site-wide).
-  return `${Math.round(base + addOns).toLocaleString('da-DK')} kr`;
+  return Math.round(base + addOns);
 }
+const fmtKr = (n) => `${Math.round(n).toLocaleString('da-DK')} kr`;
 
 // Opening hours are manager-editable (admin → Åbningstider), stored in KV
 // under `content:hours`. A booking occupies carSlotCount() consecutive slots
@@ -292,7 +294,16 @@ export async function POST(request) {
   }
 
   // Price is recomputed server-side; the client value is only a fallback.
-  const price = (await computePrice(carId, pkgId, extraIds)) || clientPrice;
+  // During the seasonal campaign (src/lib/campaign.js) the stored and e-mailed
+  // price is the discounted one. It stays a plain "N kr" string because the
+  // admin statistics sum prices by stripping non-digits; the discount itself
+  // is kept on the booking as `discount`. No discount on the client fallback.
+  const priceNum = await computePriceNum(carId, pkgId, extraIds);
+  const discountKr = priceNum ? campaignDiscount(priceNum) : 0;
+  const price = priceNum ? fmtKr(priceNum - discountKr) : clientPrice;
+  const discount = discountKr
+    ? { campaign: CAMPAIGN.id, pct: CAMPAIGN.discountPct, amount: discountKr, before: fmtKr(priceNum) }
+    : null;
 
   // Current opening hours (manager-configurable) drive the slot grid + duration.
   const hours = await loadHours();
@@ -416,6 +427,7 @@ export async function POST(request) {
       slotMinutes: hours.slotMinutes,
       name, phone, email, msg, extras,
       addr, zip, city,
+      ...(discount ? { discount } : {}),
       bookedAt, cancelExpiresAt,
       ip, userAgent: request.headers.get('user-agent') || '',
     };
@@ -492,6 +504,7 @@ export async function POST(request) {
               ${tr('Pakke', esc(pkg) || '-')}
               ${tr('Tilvalg', esc(extrasStr), true)}
               ${tr('Anslået pris', esc(price) || '-')}
+              ${discount ? tr('Nytårsrabat', esc(`−${discount.pct} % (før ${discount.before})`), true) : ''}
             </table>
             <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-bottom:20px;border-top:2px solid #e0e8e3">
               ${tr('Navn', esc(name) || '-', true)}
@@ -541,6 +554,7 @@ export async function POST(request) {
                 ${tr(L ? 'Pakke' : 'Package', esc(pkg) || '-', true)}
                 ${extras?.length ? tr(L ? 'Tilvalg' : 'Add-ons', esc(extrasStr)) : ''}
                 ${tr(L ? 'Adresse' : 'Address', esc(`${addr || ''}, ${zip || ''} ${city || ''}`), true)}
+                ${discount ? tr(L ? 'Nytårsrabat' : 'New Year discount', esc(`−${discount.pct} % (${L ? 'før' : 'was'} ${discount.before})`), true) : ''}
                 ${tr(L ? 'Anslået pris' : 'Est. price', `<strong style="color:#0d4a25;font-size:15px">${esc(price) || '-'}</strong>`)}
               </table>
 

@@ -63,6 +63,14 @@ All styles are in `src/app/globals.css` using plain CSS variables (`--green`, `-
 ### Language default (owner rule — always keep)
 Danish is ALWAYS the default language. Every visitor (and every crawler) gets Danish unless they themselves click the UK toggle; that choice is stored in `localStorage["lang"]` (read by `siteInit.js` and `src/lib/useLang.js`). Never auto-switch language from `navigator.language`, `Accept-Language` or IP/geo. English text is client-side only (`data-i18n` keys / `<Bi>`); server HTML stays Danish.
 
+### Seasonal campaign (snow + discount)
+`src/lib/campaign.js` holds the dates (inclusive, Europe/Copenhagen) and the discount %. While active:
+- `components/HolidaySeason.jsx` (in `layout.js`) shows the snow and the badge. It is not shown on `/admin` or `/portal`, and the snow is skipped under `prefers-reduced-motion`.
+- The booking wizard summary (`siteInit.js`) shows the discount line.
+- `/api/book` stores the discounted price, still as a plain `"N kr"` string because the admin statistics strip non-digits. The discount itself goes in `booking.discount`, and both e-mails show a "Nytårsrabat" row.
+
+It switches itself off after `end`. To reuse it, change the dates and the `id`.
+
 ### FAQ/Extras nested format
 Always save and read in nested bilingual format: `{da: "...", en: "..."}`. The admin UI uses flat draft fields (`qDa`, `qEn`, `aDa`, `aEn`) internally then saves nested.
 

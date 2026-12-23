@@ -1,6 +1,7 @@
 // Auto-extracted from original elitevask.html — runs once on mount.
 import { DEFAULT_HOURS, buildSlotTimes, carSlotCount, isClosedDay, normalizeHours, hoursSummary } from './hours';
 import { normalizeSettings } from './settings';
+import { CAMPAIGN, campaignDiscount } from './campaign';
 export function initSite(overrides){overrides=overrides||{};
 // Document/window-level listeners below accumulate on every init (React
 // StrictMode runs effects twice in dev; client-side navigation back to the
@@ -479,7 +480,9 @@ function drawWiz(){
     if(wiz.email)h+='<div class="sr"><span class="k">'+W('email')+'</span><span class="v">'+EA(wiz.email)+'</span></div>';
     if(fee>0)h+='<div class="sr"><span class="k">'+(LANG==="da"?"Kørsel":"Travel")+'</span><span class="v">'+fmtKr(fee)+'</span></div>';
     if(extPrice>0)h+='<div class="sr"><span class="k">'+W('sumext')+'</span><span class="v">'+fmtKr(extPrice)+'</span></div>';
-    h+='<div class="sr tot"><span class="k">'+W('sumprice')+'</span><span class="v">'+fmtKr(tot)+'</span></div>';
+    var disc=campaignDiscount(tot);
+    if(disc>0)h+='<div class="sr sr-disc"><span class="k">'+(LANG==="da"?"Nytårsrabat "+CAMPAIGN.discountPct+" %":"New Year discount "+CAMPAIGN.discountPct+"%")+'</span><span class="v">−'+fmtKr(disc)+'</span></div>';
+    h+='<div class="sr tot"><span class="k">'+W('sumprice')+'</span><span class="v">'+fmtKr(tot-disc)+'</span></div>';
     h+='</div>';
     h+='<p class="wiz-trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'+(LANG==='da'?'Ingen forudbetaling · Betal efter vask · Tilfredshedsgaranti':'No prepayment · Pay after wash · Satisfaction guarantee')+'</p>';
   }else if(step===8){
@@ -838,6 +841,7 @@ function submitBooking(cb){
   var tot=price+fee+extPrice;
   var L=(LANG==="da");
   var extList=wiz.extras.length>0?wiz.extras.map(function(id){var e=EXTRAS.filter(function(x){return x.id===id;})[0];return e?e.name[LANG]:'';}).join(', '):(L?"Ingen":"None");
+  tot=tot-campaignDiscount(tot);
   var priceStr=fmtKr(tot)+(fee>0?(" ("+(L?"inkl. kørsel ":"incl. travel ")+fmtKr(fee)+")"):"");
   fetch('/api/book',{
     method:'POST',
