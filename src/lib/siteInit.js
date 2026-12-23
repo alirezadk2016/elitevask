@@ -870,6 +870,29 @@ function submitBooking(cb){
   }).catch(function(){cb(LANG==='da'?'Netværksfejl. Ring venligst til os på +45 24 44 03 21.':'Network error. Please call us on +45 24 44 03 21.');});
 }
 
+/* ====== #vaelg: arrival from other pages + clean address ====== */
+// The city pages, prices, contact, gallery and the seasonal badge link to
+// "/#vaelg". Landing there dropped visitors mid-page (on phones without the
+// header, so it looked like a broken page) and kept "#vaelg" in the address,
+// so a reload or a shared link opened mid-page too. Arriving with #vaelg now
+// shows the normal home page from the top with the booking guide open (its
+// first step is choosing the car, with prices). In-page "Se priser" links
+// still scroll down; the hash is dropped afterwards.
+(function(){
+  function cleanHash(){
+    if(location.hash==='#vaelg'){try{history.replaceState(history.state,'',location.pathname+location.search);}catch(e){}}
+  }
+  if(location.hash==='#vaelg'){
+    cleanHash();
+    setTimeout(function(){window.scrollTo(0,0);openWiz();},60);
+  }
+  window.addEventListener('hashchange',function(){if(location.hash==='#vaelg')setTimeout(cleanHash,800);},{signal:__sig});
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest&&e.target.closest('a[href="#vaelg"]');
+    if(a)setTimeout(cleanHash,800);
+  },{signal:__sig});
+})();
+
 /* ====== GLASS HEADER (desktop) ====== */
 (function(){
   var w=document.getElementById('navWrap');if(!w)return;

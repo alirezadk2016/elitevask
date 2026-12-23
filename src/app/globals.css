@@ -1553,7 +1553,12 @@ h1[id]{scroll-margin-top:90px}
 #chatbot .chat-send-btn:disabled{color:rgba(233,241,236,.55)!important}
 
 /* ── Seasonal campaign (src/components/HolidaySeason.jsx, dates in src/lib/campaign.js) ── */
-.season-snow{position:fixed;inset:0;z-index:55;pointer-events:none}
+.season-snow{position:fixed;inset:0;z-index:55;pointer-events:none;overflow:hidden;animation:snowFadeIn 3s ease-out both}
+.season-snow .sf{position:absolute;top:0;display:block;will-change:transform;animation-name:snowFall;animation-timing-function:linear;animation-iteration-count:infinite}
+.season-snow .sf i{display:block;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,1) 0%,rgba(255,255,255,.85) 32%,rgba(235,245,255,.25) 62%,rgba(235,245,255,0) 70%);will-change:transform;animation-name:snowSway;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+@keyframes snowFall{from{transform:translate3d(0,-6vh,0)}to{transform:translate3d(var(--drift,30px),106vh,0)}}
+@keyframes snowSway{from{transform:translate3d(calc(var(--sway,12px) * -1),0,0)}to{transform:translate3d(var(--sway,12px),0,0)}}
+@keyframes snowFadeIn{from{opacity:0}to{opacity:1}}
 .season-badge{position:fixed;left:24px;bottom:28px;z-index:140;display:flex;align-items:center;gap:4px;max-width:calc(100vw - 110px);padding:6px 6px 6px 8px;border-radius:16px;background:linear-gradient(135deg,rgba(20,38,30,.94),rgba(11,19,16,.94));border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 32px rgba(0,0,0,.45),0 0 0 1px rgba(55,210,120,.12) inset;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:seasonIn .6s cubic-bezier(.22,1,.36,1) both}
 .season-badge-link{display:flex;align-items:center;gap:11px;padding:6px 4px;color:#fff;text-decoration:none;min-height:44px}
 .season-badge-ic{flex-shrink:0;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#eaf6ff;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.22),rgba(120,180,255,.08));border:1px solid rgba(255,255,255,.18)}

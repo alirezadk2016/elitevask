@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLang } from "@/lib/useLang";
@@ -19,81 +19,72 @@ import { CAMPAIGN, campaignActive, cphToday } from "@/lib/campaign";
 const DANISH_MONTHS = ["januar", "februar", "marts", "april", "maj", "juni", "juli", "august", "september", "oktober", "november", "december"];
 const EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-function Snow() {
-  const ref = useRef(null);
-  useEffect(() => {
-    const canvas = ref.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    let w = 0, h = 0, dpr = 1, flakes = [], raf = 0, last = 0, started = 0, drawn = 0, startTimer = 0;
-
-    const make = (anywhere) => ({
-      x: Math.random() * w,
-      y: anywhere ? Math.random() * h : -10 - Math.random() * 40,
-      r: 0.8 + Math.random() * 2.2,
-      vy: 18 + Math.random() * 34,          // px per second — slow, gentle
-      sway: 6 + Math.random() * 14,
-      phase: Math.random() * Math.PI * 2,
-      a: 0.35 + Math.random() * 0.5,
+// Snow made of CSS-animated flakes: the browser runs the movement on the
+// compositor (GPU), so the page's main thread does no per-frame work — unlike
+// a canvas redrawn from JavaScript. Each flake combines a slow fall with a
+// gentle sway; size, opacity, speed and drift come from a depth value so far
+// flakes are small, faint and slow and near ones larger and quicker.
+function makeFlakes(count) {
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    const z = Math.pow(Math.random(), 1.5);         // mostly far away
+    const near = z > 0.93;                          // a few big soft ones
+    const fall = 24 - z * 14 + Math.random() * 5;   // seconds per screen height
+    out.push({
+      x: Math.random() * 100,                       // vw
+      size: Math.round((3 + z * 9) * (near ? 1.7 : 1) * 10) / 10,
+      a: Math.round((0.42 + z * 0.48 + Math.random() * 0.08) * (near ? 0.75 : 1) * 100) / 100,
+      fall: Math.round(fall * 10) / 10,
+      delay: Math.round(Math.random() * fall * 10) / 10,   // negative: already falling
+      drift: Math.round(10 + z * 50 + Math.random() * 20), // px of wind over the fall
+      sway: Math.round(6 + z * 16 + Math.random() * 6),
+      swayDur: Math.round((3 + Math.random() * 3.5) * 10) / 10,
+      swayDelay: Math.round(Math.random() * 6 * 10) / 10,
     });
-    const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      w = window.innerWidth; h = window.innerHeight;
-      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-      canvas.style.width = w + "px"; canvas.style.height = h + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const target = Math.max(14, Math.min(80, Math.round((w * h) / 16000)));
-      while (flakes.length < target) flakes.push(make(true));
-      flakes.length = target;
-    };
-    const frame = (t) => {
-      raf = requestAnimationFrame(frame);
-      // ~25 fps is plenty for slow snow and keeps the main-thread cost low.
-      if (t - drawn < 40) return;
-      drawn = t;
-      if (!last) { last = t; started = t; }
-      const dt = Math.min(0.05, (t - last) / 1000);
-      last = t;
-      const fade = Math.min(1, (t - started) / 1800);   // ease the snow in
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "#ffffff";
-      for (const f of flakes) {
-        f.y += f.vy * dt;
-        f.phase += dt * 0.9;
-        const x = f.x + Math.sin(f.phase) * f.sway;
-        if (f.y - f.r > h) Object.assign(f, make(false));
-        ctx.globalAlpha = f.a * fade;
-        ctx.beginPath();
-        ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-    };
-    const onVis = () => {
-      if (document.hidden) { cancelAnimationFrame(raf); raf = 0; }
-      else if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
-    };
+  }
+  return out;
+}
+
+function Snow() {
+  const [flakes, setFlakes] = useState(null);
+  useEffect(() => {
+    let timer = 0, idle = 0;
     // Start only after the page has loaded and settled, so the snow never
     // competes with the first paint or the booking scripts.
     const begin = () => {
-      startTimer = setTimeout(() => {
-        resize();
-        raf = requestAnimationFrame(frame);
-        window.addEventListener("resize", resize);
-        document.addEventListener("visibilitychange", onVis);
-      }, 3500);
+      timer = setTimeout(() => {
+        const go = () => {
+          const phone = window.innerWidth < 768;
+          setFlakes(makeFlakes(phone ? 34 : 70));
+        };
+        if ("requestIdleCallback" in window) idle = window.requestIdleCallback(go, { timeout: 2000 });
+        else go();
+      }, 3000);
     };
     if (document.readyState === "complete") begin();
     else window.addEventListener("load", begin, { once: true });
     return () => {
-      clearTimeout(startTimer);
+      clearTimeout(timer);
+      if (idle && "cancelIdleCallback" in window) window.cancelIdleCallback(idle);
       window.removeEventListener("load", begin);
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
-      document.removeEventListener("visibilitychange", onVis);
     };
   }, []);
-  return <canvas ref={ref} className="season-snow" aria-hidden="true" />;
+  if (!flakes) return null;
+  return (
+    <div className="season-snow" aria-hidden="true">
+      {flakes.map((f, i) => (
+        <span
+          key={i}
+          className="sf"
+          style={{ left: `${f.x}vw`, animationDuration: `${f.fall}s`, animationDelay: `-${f.delay}s`, "--drift": `${f.drift}px` }}
+        >
+          <i
+            style={{ width: f.size, height: f.size, opacity: f.a, animationDuration: `${f.swayDur}s`, animationDelay: `-${f.swayDelay}s`, "--sway": `${f.sway}px` }}
+          />
+        </span>
+      ))}
+    </div>
+  );
 }
 
 export default function HolidaySeason() {
@@ -133,6 +124,14 @@ export default function HolidaySeason() {
 
   const [, m, d] = CAMPAIGN.end.split("-").map(Number);
   const until = en ? `${d} ${EN_MONTHS[m - 1]}` : `${d}. ${DANISH_MONTHS[m - 1]}`;
+  // On the home page open the booking guide in place (the same as the header's
+  // "Book nu"); from other pages the link goes to "/#vaelg", which opens it on
+  // arrival (siteInit.js).
+  const openBooking = (e) => {
+    if (pathname !== "/") return;
+    const book = document.querySelector("[data-book]");
+    if (book) { e.preventDefault(); book.click(); }
+  };
   const close = () => {
     setBadge(false);
     try { localStorage.setItem(key, "1"); } catch {}
@@ -143,7 +142,7 @@ export default function HolidaySeason() {
       {motion && <Snow />}
       {badge && (
         <div className="season-badge" role="region" aria-label={en ? "New Year offer" : "Nytårstilbud"}>
-          <Link href="/#vaelg" className="season-badge-link">
+          <Link href="/#vaelg" className="season-badge-link" onClick={openBooking}>
             <span className="season-badge-ic" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
                 <path d="M12 2v20M4.2 6.5l15.6 11M4.2 17.5l15.6-11" />
