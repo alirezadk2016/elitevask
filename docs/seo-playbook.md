@@ -131,3 +131,11 @@ and one per car type (elbil, varebil). Until then: "to check".
   - Lighthouse SEO 100 / accessibility 100; real-throttled home LCP 2.2–2.3 s.
   - Vercel Analytics, last 31 days: about 150 visitors, 51 from Google.
   - GSC is not readable: Windsor selects only kestro.dk.
+- 2026-12-23 (pass 2) — Traffic drop investigation (Vercel Web Analytics):
+  - Google-referred visitors per week: 14, 17, 9, 8, then 2 in the partial week.
+  - The home page from Google held steady (12 → 13 for 23 Nov–6 Dec vs 7–22 Dec), but the city pages fell: Hillerød 6 → 1, Helsingør 4 → 0, all city pages about 17 → 6. Brand searches are unaffected; the non-brand "bilvask <by>" landings dropped.
+  - Technical checks were clean: Googlebot UA gets 200, no noindex, full HTML; robots and sitemap are fine; the proxy does not block or rate-limit bots on pages.
+  - Measured cause candidate: 44–69 % of each city page's text was shared with other city pages, mostly the 200-word CityProcess block plus the templated price and vaskehal FAQs added 20–25 Nov, which also duplicated each page's own price list.
+  - Changes: removed the 32 templated FAQ paragraphs (DA and EN) and cut CityProcess to two short paragraphs with the same facts and links. Shared text is now 24–51 % (pairwise Jaccard 0.31 → 0.18). Sitemap lastmod is bumped.
+  - Also migrated `revalidateTag(tag)` to `revalidateTag(tag, { expire: 0 })`. The single-argument form is deprecated in Next 16.4; the behaviour is unchanged.
+  - Caveat: the numbers are small and December demand is seasonal. Confirm with Search Console impressions and position per city query once GSC is readable.

@@ -77,10 +77,6 @@ export default async function BilvaskHilleroed() {
         Ja, det er en af vores mest bookede løsninger i Hillerød – vi skal blot bruge fri adgang til bilen og plads omkring den.</p>
         <p><strong>Fjerner I harpiks og fuglespots?</strong><br/>
         Ja, varm damp opløser harpiks og indtørrede spots skånsomt, uden aggressive midler eller skrubning.</p>
-        <p><strong>Hvad koster bilvask i Hillerød?</strong><br/>
-        En udvendig vask koster fra 500 kr. og hele bilen ind og ud fra 800 kr. for en lille bil. Prisen for større biler og varebiler står under <a href="/priser">priser</a>, og kørslen til Hillerød er gratis.</p>
-        <p><strong>Hvor lang tid tager en bilvask?</strong><br/>
-        Afhængigt af pakken 1–3 timer. Du behøver ikke være hjemme, så længe vi kan komme til bilen.</p>
         <p><strong>Kan I komme i weekenden?</strong><br/>
         {hd.weekendOpen
           ? <>Ja, vi arbejder {hd.text}.</>
@@ -137,10 +133,6 @@ export default async function BilvaskHilleroed() {
         Yes, it is one of our most booked options in Hillerød – we just need free access to the car and space around it.</p>
         <p><strong>Do you remove resin and bird droppings?</strong><br/>
         Yes, hot steam gently dissolves resin and dried-on droppings, without aggressive products or scrubbing.</p>
-        <p><strong>How much does a car wash in Hillerød cost?</strong><br/>
-        An exterior wash costs from 500 kr. and the whole car inside and out from 800 kr. for a small car. Prices for larger cars and vans are under <a href="/priser">prices</a>, and travel to Hillerød is free.</p>
-        <p><strong>How long does a car wash take?</strong><br/>
-        Depending on the package, 1–3 hours. You don&apos;t need to be home, as long as we can reach the car.</p>
         <p><strong>Can you come at the weekend?</strong><br/>
         {hdEn.weekendOpen
           ? <>Yes, we work {hdEn.text}.</>

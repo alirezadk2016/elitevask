@@ -67,3 +67,13 @@ Not verified: the Google Business Profile itself (name, primary category, hours,
 5. **Search Console access.** In Windsor, select `https://www.elite-vask.dk/` (or send a Performance screenshot), so the next pass can measure the effect of these changes.
 
 Rollback: every site change is in git. Revert the commit to undo.
+
+## Addendum 23 Dec (pass 2): city-page drop and duplication
+
+- **Evidence:** Google landings on city pages fell from about 17 to 6 (23 Nov–6 Dec vs 7–22 Dec), while home-page landings held steady at 12 → 13.
+- **Finding:** 44–69 % of each city page's text was shared with the other city pages.
+- **Fixed:**
+  - Removed the templated price and vaskehal FAQs (they repeated each page's own price list and process text).
+  - Shortened the shared CityProcess block.
+  - Shared text is now 24–51 %.
+- **Next site-side step, if GSC confirms a ranking drop:** give Helsingør and Frederikssund (about 50 % shared, about 360 words) more page-specific content from real jobs there (photos, typical problems seen, which areas were served). Do not add generic filler.

@@ -29,7 +29,7 @@ function revalidateContent(type) {
     if (type === 'faq') revalidatePath('/faq');
     // /priser renders the KV price matrix and add-ons.
     if (type === 'packages' || type === 'extras') revalidatePath('/priser');
-    if (type === 'reviews') revalidateTag('reviews');
+    if (type === 'reviews') revalidateTag('reviews', { expire: 0 });
   } catch {}
 }
 
@@ -169,7 +169,7 @@ export async function POST(req) {
     if (type === 'settings') {
       const clean = normalizeSettings(body.settings);
       await kv.set('content:settings', clean);
-      try { revalidatePath('/', 'layout'); revalidatePath('/api/site-content'); revalidateTag('settings'); } catch {}
+      try { revalidatePath('/', 'layout'); revalidatePath('/api/site-content'); revalidateTag('settings', { expire: 0 }); } catch {}
       return Response.json({ ok: true, settings: clean });
     }
 
@@ -179,7 +179,7 @@ export async function POST(req) {
       await kv.set('content:hours', clean);
       // Bust the cached public content route so the booking wizard picks up
       // the new hours on the next request instead of after the 60s TTL.
-      try { revalidatePath('/api/site-content'); revalidateTag('hours'); } catch {}
+      try { revalidatePath('/api/site-content'); revalidateTag('hours', { expire: 0 }); } catch {}
       return Response.json({ ok: true, hours: clean });
     }
 
