@@ -123,3 +123,11 @@ and one per car type (elbil, varebil). Until then: "to check".
   - Raised the font size of unreadably small text: logo tagline 8.5 → 10 px, before/after labels 8.5/9.5 → 10/10.5 px, package badge 9.5 → 10.5 px.
   - No action needed on "images without width/height": the CSS fixes their size or aspect ratio, so there is no layout shift.
   - All suites pass.
+- 2026-12-23 — Local and technical SEO pass with the seo-local and seo-technical skills (details in docs/seo-local-review.md):
+  - Added the GBP (Maps cid) and Trustpilot to the AutoWash `sameAs`, plus `hasMap`.
+  - llms.txt now passes the format validator and lists the 10 city pages, /om-os, /guide and /cookies.
+  - Bumped sitemap lastmod for the 10 Dec CTA pages.
+  - Removed the inherited home-page `twitter:title`/`description`.
+  - Lighthouse SEO 100 / accessibility 100; real-throttled home LCP 2.2–2.3 s.
+  - Vercel Analytics, last 31 days: about 150 visitors, 51 from Google.
+  - GSC is not readable: Windsor selects only kestro.dk.

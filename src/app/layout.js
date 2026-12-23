@@ -44,8 +44,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mobil bilvask på Sjælland – dampvask hos dig | Elite Vask",
-    description: "Vi kører til dig og vasker din bil. Rent, effektivt og miljøvenligt.",
+    // No title/description here: set in the layout they were inherited by
+    // every page, so a shared city or guide page showed the home page's text.
+    // Without them, X/Twitter falls back to each page's own og:title.
     images: ["/og-cover.jpg"],
   },
   // Search Console / Bing Webmaster verification by meta tag: set the value
@@ -76,7 +77,12 @@ const JSONLD = [
   "priceRange":"500–2350 kr","vatID":"DK46392264",
   "address":{"@type":"PostalAddress","addressLocality":"København","addressRegion":"Sjælland","addressCountry":"DK"},
   "openingHoursSpecification":[],
-  "sameAs":["https://instagram.com/elitevasksjaelland"]
+  // The Google Business Profile (Maps cid), Trustpilot, Instagram and Facebook
+  // profiles the site itself links to: they tie this site to the same entity
+  // Google shows on Maps. The Facebook/Instagram values follow admin settings
+  // via applySettings below.
+  "hasMap":"https://www.google.com/maps?cid=14890071893602568107",
+  "sameAs":["https://www.google.com/maps?cid=14890071893602568107","https://dk.trustpilot.com/review/elite-vask.dk","https://instagram.com/elitevasksjaelland","https://www.facebook.com/share/14ciFraNT4M/"]
 },
 {
   "@context":"https://schema.org",
