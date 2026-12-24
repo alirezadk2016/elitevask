@@ -177,7 +177,10 @@ export default function HolidaySeason() {
     setMotion(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     /* eslint-enable react-hooks/set-state-in-effect */
     let closed = false;
-    try { closed = localStorage.getItem(key) === "1"; } catch {}
+    // Closing hides the sleigh for this visit only (sessionStorage): the
+    // next visit shows it again, so nobody misses it for the rest of the
+    // campaign because of one tap on ×.
+    try { closed = sessionStorage.getItem(key) === "1"; } catch {}
     if (closed) return;
     // Desktop: show shortly after the snow starts. Phone: wait until the
     // visitor has scrolled a little, so the badge never sits on top of the
@@ -205,7 +208,7 @@ export default function HolidaySeason() {
   };
   const close = () => {
     setBadge(false);
-    try { localStorage.setItem(key, "1"); } catch {}
+    try { sessionStorage.setItem(key, "1"); } catch {}
   };
 
   return (
