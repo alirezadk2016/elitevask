@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLang } from "@/lib/useLang";
@@ -142,97 +143,16 @@ function Snow() {
   return <canvas ref={ref} className="season-snow" aria-hidden="true" />;
 }
 
-function Deer({ back }) {
+// Santa in his sleigh with two reindeer (AI-generated image, background
+// removed, public/season/santa-sleigh.webp, 760x332). The discount is real
+// text laid over the sleigh's red side panel, so it follows the language.
+function SantaSleigh() {
   return (
-    <g className={back ? "sl-deer sl-deer-back" : "sl-deer"}>
-      <ellipse cx="4" cy="22" rx="5" ry="3.4" fill="#f3e6d3" transform="rotate(-25 4 22)" />
-      <path d="M14 34 L5 41 L-3 40" stroke="#6b4429" strokeWidth="3.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M19 35 L12 45 L5 47" stroke="#7a4e30" strokeWidth="3.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M43 33 L52 40 L59 37" stroke="#6b4429" strokeWidth="3.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M39 35 L47 45 L55 45" stroke="#7a4e30" strokeWidth="3.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M6 24 C8 14 22 11 34 13 C44 14 50 19 49 27 C48 35 38 38 26 38 C14 38 5 33 6 24 Z" fill="#8b5a36" />
-      <path d="M14 33 C22 37 34 37 42 33 C38 37 30 39 25 39 C20 39 16 37 14 33 Z" fill="#c69a6b" />
-      <path d="M40 17 C44 10 48 4 53 1 L60 5 C56 11 52 18 49 25 Z" fill="#8b5a36" />
-      <path d="M51 -1 C55 -6 63 -6 69 -2 C73 1 74 4 72 6 C68 8 62 8 57 7 C53 6 50 3 51 -1 Z" fill="#94603a" />
-      <ellipse cx="70.5" cy="3.4" rx="3.6" ry="3" fill="#d8b48a" />
-      <circle cx="73.2" cy="2.6" r="1.7" fill="#2a1a10" />
-      <circle cx="60.5" cy="-1.5" r="1.2" fill="#1d130c" />
-      <path d="M54 -3 C51 -6 49 -9 50 -11 C53 -10 55 -7 56 -4 Z" fill="#6b4429" />
-      <g stroke="#e2c79a" strokeWidth="1.9" fill="none" strokeLinecap="round">
-        <path d="M57 -4 C55 -11 50 -16 44 -18" />
-        <path d="M53 -11 C50 -11 47 -9 45 -7" />
-        <path d="M50 -15 C50 -19 49 -22 47 -24" />
-        <path d="M61 -5 C62 -12 60 -18 56 -22" />
-        <path d="M61 -13 C64 -14 66 -17 67 -20" />
-      </g>
-      <path d="M41 16 C45 22 46 29 43 36" stroke="#c62828" strokeWidth="3.2" fill="none" strokeLinecap="round" />
-      <circle cx="45.5" cy="27" r="2.4" fill="#f5c542" stroke="#b8860b" strokeWidth=".6" />
-    </g>
-  );
-}
-
-// Santa in his sleigh, pulled by two reindeer; the offer is written on the
-// sleigh. Drawn in SVG so it is sharp on every screen and the text is real
-// text (Danish or English). Original drawing, no third-party artwork.
-function SantaSleigh({ text }) {
-  return (
-    <svg className="sl-svg" viewBox="-8 -4 300 152" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="evsl-red" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#e53935" /><stop offset="1" stopColor="#a51d1d" />
-        </linearGradient>
-        <linearGradient id="evsl-gold" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#ffe08a" /><stop offset=".5" stopColor="#f2b93b" /><stop offset="1" stopColor="#ffe08a" />
-        </linearGradient>
-      </defs>
-      <g className="sl-fly">
-        <g className="sl-trail">
-          <circle cx="6" cy="118" r="2.2" fill="#fff6c8" opacity=".9" />
-          <circle cx="-2" cy="104" r="1.5" fill="#fff6c8" opacity=".7" />
-          <circle cx="14" cy="132" r="1.3" fill="#fff6c8" opacity=".6" />
-          <path d="M22 140 l1.5 -4 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 z" fill="#fff1b0" />
-        </g>
-        <g stroke="#f2c14e" strokeWidth="1.3" fill="none" opacity=".95">
-          <path d="M140 78 C170 80 200 86 228 92" />
-          <path d="M140 79 C176 72 214 68 254 69" />
-        </g>
-        <g transform="translate(206 40) scale(1.08)"><Deer back /></g>
-        <g transform="translate(180 62) scale(1.12)"><Deer /></g>
-        <path d="M26 74 C20 58 30 44 44 44 C58 44 64 58 60 74 Z" fill="#7b5534" />
-        <path d="M36 46 C40 40 48 40 52 46" stroke="#5c3d22" strokeWidth="2.4" fill="none" strokeLinecap="round" />
-        <rect x="30" y="34" width="15" height="13" rx="2" fill="#2e9e5b" />
-        <rect x="36.3" y="34" width="2.4" height="13" fill="#ffd54f" />
-        <rect x="44" y="28" width="13" height="18" rx="2" fill="#f2b93b" />
-        <rect x="49.3" y="28" width="2.4" height="18" fill="#e53935" />
-        <g className="sl-santa">
-          <path d="M68 92 C62 70 70 54 88 52 C106 54 114 70 108 92 Z" fill="#d32f2f" />
-          <path d="M86 54 L90 54 L90 92 L86 92 Z" fill="#fff" opacity=".9" />
-          <path d="M104 66 C116 66 126 70 134 76" stroke="#c62828" strokeWidth="9" fill="none" strokeLinecap="round" />
-          <path d="M128 72 C131 74 133 75 135 77" stroke="#fff" strokeWidth="10" fill="none" strokeLinecap="round" opacity=".95" />
-          <circle cx="140" cy="79" r="5" fill="#2e7d32" />
-          <circle cx="88" cy="38" r="12" fill="#f8cfae" />
-          <circle cx="80.5" cy="41" r="2.6" fill="#f4a3a0" opacity=".8" />
-          <circle cx="95.5" cy="41" r="2.6" fill="#f4a3a0" opacity=".8" />
-          <circle cx="84" cy="36.5" r="1.4" fill="#2b2b2b" />
-          <circle cx="92" cy="36.5" r="1.4" fill="#2b2b2b" />
-          <circle cx="88" cy="40" r="2.2" fill="#f1a98a" />
-          <path d="M75 40 C74 52 80 63 88 64 C96 63 102 52 101 40 C97 46 93 47 88 47 C83 47 79 46 75 40 Z" fill="#fff" />
-          <path d="M80 44 C83 41 86 42 88 44 C90 42 93 41 96 44 C93 46 90 46 88 45 C86 46 83 46 80 44 Z" fill="#f1f1f1" />
-          <path d="M76 30 C76 18 86 12 96 14 C104 16 110 20 113 27 L102 26 C100 28 99 30 99 31 Z" fill="#d32f2f" />
-          <rect x="74" y="27" width="28" height="7.5" rx="3.75" fill="#fff" />
-          <circle cx="114" cy="28" r="4.6" fill="#fff" />
-        </g>
-        <path d="M14 122 L150 122 C170 122 178 110 176 96 C175 88 168 84 161 86 C156 88 155 94 160 96 C158 100 150 98 142 98 L46 98 L40 70 C38 58 26 56 18 62 C10 68 10 84 12 96 Z"
-          fill="url(#evsl-red)" stroke="url(#evsl-gold)" strokeWidth="2.4" strokeLinejoin="round" />
-        <g stroke="url(#evsl-gold)" strokeWidth="4" fill="none" strokeLinecap="round">
-          <path d="M8 140 L160 140 C176 140 186 132 186 120 C186 112 180 109 175 112" />
-          <path d="M8 140 C0 140 -2 132 4 130" />
-          <path d="M44 122 L40 140" />
-          <path d="M126 122 L122 140" />
-        </g>
-        <text x="90" y="119" textAnchor="middle" className="sl-text">{text}</text>
-      </g>
-    </svg>
+    <span className="sl-art">
+      <Image src="/season/santa-sleigh.webp" width={760} height={332} alt="" draggable={false}
+        sizes="(max-width: 768px) 250px, 380px" quality={80} />
+      <span className="sl-pct" aria-hidden="true">−{CAMPAIGN.discountPct} %</span>
+    </span>
   );
 }
 
@@ -293,8 +213,8 @@ export default function HolidaySeason() {
         <div className="season-badge season-sleigh" role="region" aria-label={en ? "New Year offer" : "Nytårstilbud"}>
           <Link href="/#vaelg" className="season-sleigh-link" onClick={openBooking}
             aria-label={en ? `New Year discount ${CAMPAIGN.discountPct}% – book by ${until}, deducted automatically` : `Nytårsrabat ${CAMPAIGN.discountPct} % – book senest ${until}, trækkes fra automatisk`}>
-            <SantaSleigh text={en ? `New Year ${CAMPAIGN.discountPct}% off` : `Nytårsrabat ${CAMPAIGN.discountPct} %`} />
-            <span className="season-sleigh-cap">{en ? `Book by ${until}` : `Book senest ${until}`}</span>
+            <SantaSleigh />
+            <span className="season-sleigh-cap"><strong>{en ? "New Year discount" : "Nytårsrabat"}</strong> · {en ? `book by ${until}` : `book senest ${until}`}</span>
           </Link>
           <button type="button" className="season-badge-x season-sleigh-x" onClick={close} aria-label={en ? "Close offer" : "Luk tilbud"}>
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
