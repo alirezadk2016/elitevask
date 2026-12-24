@@ -223,7 +223,8 @@ function fmtDate(d, L) {
   const months = L
     ? ['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec']
     : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  return `${parseInt(day)}. ${months[parseInt(m)-1]}`;
+  // Danish "29. dec"; English "29 Dec" (no ordinal dot in English).
+  return L ? `${parseInt(day)}. ${months[parseInt(m)-1]}` : `${parseInt(day)} ${months[parseInt(m)-1]}`;
 }
 
 export async function GET(request) {
@@ -549,7 +550,7 @@ export async function POST(request) {
               </p>
 
               <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-bottom:24px">
-                ${tr(L ? 'Dato & tid' : 'Date & time', `${fmtDate(date, L)} · kl. ${time}`, true)}
+                ${tr(L ? 'Dato & tid' : 'Date & time', `${fmtDate(date, L)} · ${L ? 'kl. ' : ''}${time}`, true)}
                 ${tr(L ? 'Bil' : 'Car', esc(car) || '-')}
                 ${tr(L ? 'Pakke' : 'Package', esc(pkg) || '-', true)}
                 ${extras?.length ? tr(L ? 'Tilvalg' : 'Add-ons', esc(extrasStr)) : ''}

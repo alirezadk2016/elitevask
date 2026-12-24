@@ -95,7 +95,7 @@ async function sendCancelEmails(data) {
             ${L ? 'Vi bekræfter hermed, at din booking er blevet annulleret.' : 'We confirm that your booking has been cancelled.'}
           </p>
           <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-bottom:24px">
-            ${tr(L ? 'Dato & tid' : 'Date & time', `${esc(fmtDate(data.date))} · kl. ${esc(data.time)}`, true)}
+            ${tr(L ? 'Dato & tid' : 'Date & time', `${esc(fmtDate(data.date))} · ${L ? 'kl. ' : ''}${esc(data.time)}`, true)}
             ${tr(L ? 'Bil' : 'Car', esc(data.car) || '-')}
             ${tr(L ? 'Pakke' : 'Package', esc(data.pkg) || '-', true)}
           </table>

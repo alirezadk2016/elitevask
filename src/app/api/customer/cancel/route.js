@@ -159,7 +159,7 @@ export async function POST(request) {
                 ${L ? 'Vi bekræfter, at din booking er annulleret via kundeportalen.' : 'We confirm that your booking has been cancelled via the customer portal.'}
               </p>
               <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-bottom:24px">
-                ${tr(L ? 'Dato & tid' : 'Date & time', `${esc(date)} · kl. ${esc(time)}`, true)}
+                ${tr(L ? 'Dato & tid' : 'Date & time', `${esc(date)} · ${L ? 'kl. ' : ''}${esc(time)}`, true)}
                 ${tr(L ? 'Bil' : 'Car', esc(car) || '-')}
                 ${tr(L ? 'Pakke' : 'Package', esc(pkg) || '-', true)}
               </table>

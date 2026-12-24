@@ -693,6 +693,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 /* Nav */
 .wiz-nav{display:flex;gap:10px;margin-top:20px}
 .wiz-nav .btn{flex:1}
+/* The success screen's "Ring i stedet" is a link, not a button: give it the
+   same size as the buttons so its text no longer spills over the border. */
+.wiz-nav .wiz-back{padding:10px 14px;font-size:14px;text-decoration:none}
 .wiz-back{background:rgba(255,255,255,.05);color:rgba(255,255,255,.7);border:1.5px solid rgba(255,255,255,.1);transition:background .15s,color .15s,border-color .15s}
 .wiz-back:hover{background:rgba(255,255,255,.09);color:#fff;border-color:rgba(255,255,255,.18)}
 .wiz-nav .btn-green{background:linear-gradient(135deg,#2dde7a,#18c058);color:#052010;font-weight:800;letter-spacing:.2px;box-shadow:0 4px 18px rgba(45,222,122,.25);transition:transform .15s,box-shadow .15s}
@@ -1456,6 +1459,9 @@ ul.why-items{margin-top:0;margin-bottom:0}
 .steam-table tbody th{color:#fff;font-weight:600;width:30%}
 .steam-table td:nth-child(2){color:var(--txt);font-weight:600}
 .steam-table td:nth-child(3){color:var(--muted)}
+/* Phones: fit all three columns instead of hiding the car-wash column
+   off-screen behind a sideways scroll nobody notices. */
+@media (max-width:520px){.steam-table{min-width:0;font-size:13.5px}.steam-table th,.steam-table td{padding:10px 7px;overflow-wrap:break-word;hyphens:auto}.steam-table thead th{font-size:12px}.steam-table tbody th{width:27%}}
 h1[id]{scroll-margin-top:90px}
 
 /* Desktop: the header stays on screen as frosted glass while scrolling, so

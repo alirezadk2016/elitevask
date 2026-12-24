@@ -35,7 +35,7 @@ export default function CityProcess({ city, cityEn }) {
     <>
       <h2>Sådan foregår mobil bilvask i {c}</h2>
       <p>
-        Elite Vask er udekørende bilvask: du booker online, og i stedet for at stå i kø i en vaskehal i {c}
+        Elite Vask er udekørende bilvask: du booker online, og i stedet for at stå i kø i en vaskehal i {c}{" "}
         kommer vi til bilen og vasker den i hånden med damp og mikrofiber – uden børster og med 1–3 liter vand.
       </p>
       <p>
