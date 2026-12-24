@@ -909,7 +909,17 @@ function submitBooking(cb){
   window.addEventListener('hashchange',function(){setTimeout(cleanHash,800);},{signal:__sig});
   document.addEventListener('click',function(e){
     var a=e.target&&e.target.closest&&e.target.closest('a[href^="#"]');
-    if(a&&!KEEP[a.getAttribute('href')])setTimeout(cleanHash,800);
+    if(!a)return;
+    var href=a.getAttribute('href');
+    // Logo: go to the very top of the page (the #top marker sits below the
+    // announcement bar), smoothly, and without putting "#top" in the address.
+    if(href==='#top'){
+      e.preventDefault();
+      var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+      return;
+    }
+    if(!KEEP[href])setTimeout(cleanHash,800);
   },{signal:__sig});
 })();
 
@@ -917,7 +927,11 @@ function submitBooking(cb){
 (function(){
   var w=document.getElementById('navWrap');if(!w)return;
   var on=false,tick=false;
-  function upd(){tick=false;var s=window.scrollY>24;if(s!==on){on=s;w.classList.toggle('scrolled',s);}}
+  // Two thresholds (hysteresis): the compact header is ~14px shorter, and the
+  // sticky header's height change moves the page by that much. With a single
+  // threshold at 24px the page then crossed it again and the header flipped
+  // back and forth for ever — the page "shook" (e.g. after the logo's #top).
+  function upd(){tick=false;var y=window.scrollY;var s=on?y>6:y>40;if(s!==on){on=s;w.classList.toggle('scrolled',s);}}
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
   upd();
 })();
