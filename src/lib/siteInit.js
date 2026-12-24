@@ -362,15 +362,37 @@ function openWiz(car,pkg){
   if(car&&pkg){step=3;}
   else if(car){step=2;}
   else{wiz.car=selCar||CARS[0];step=1;}
+  // Remember what opened the box, so closing it puts the keyboard focus back.
+  var ae=document.activeElement;__wizOpener=(ae&&ae!==document.body&&!modal.contains(ae))?ae:__wizOpener;
   modal.classList.add('open');document.body.style.overflow='hidden';drawWiz();
   // Move focus into the dialog for keyboard/screen-reader users.
   try{var _wc=document.getElementById('wizClose');if(_wc)_wc.focus();}catch(e){}
 }
-function closeWiz(){modal.classList.remove('open');document.body.style.overflow='';if(_slotPollTimer){clearInterval(_slotPollTimer);_slotPollTimer=null;}}
+var __wizOpener=null;
+function closeWiz(){
+  var wasOpen=modal.classList.contains('open');
+  modal.classList.remove('open');document.body.style.overflow='';if(_slotPollTimer){clearInterval(_slotPollTimer);_slotPollTimer=null;}
+  // Keyboard users: back to the button that opened the booking box.
+  if(wasOpen&&__wizOpener&&document.contains(__wizOpener)){try{__wizOpener.focus({preventScroll:true});}catch(e){}}
+  __wizOpener=null;
+}
 document.getElementById('wizClose').addEventListener('click',closeWiz);
 modal.addEventListener('click',function(e){if(e.target===modal)closeWiz();});
 // Close the booking wizard on Escape (matches the × and backdrop).
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeWiz();},{signal:__sig});
+// Keep Tab inside the open booking box (it is a modal dialog): from the last
+// field Tab goes to the first, Shift+Tab from the first to the last. Without
+// this, Tab walked into the page hidden behind the box.
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Tab'||!modal.classList.contains('open'))return;
+  var box=modal.querySelector('.wiz');if(!box)return;
+  var f=[].filter.call(box.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'),function(el){return el.offsetParent!==null||el===document.activeElement;});
+  if(!f.length)return;
+  var first=f[0],last=f[f.length-1],a=document.activeElement;
+  if(!box.contains(a)){e.preventDefault();(e.shiftKey?last:first).focus();return;}
+  if(e.shiftKey&&a===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&a===last){e.preventDefault();first.focus();}
+},{signal:__sig});
 document.querySelectorAll('[data-book]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();openWiz();});});
 function progress(){var h='';for(var i=1;i<=TOTAL;i++)h+='<span class="'+(i<=step?'done':'')+'"></span>';wizProg.innerHTML=h;}
 
