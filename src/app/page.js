@@ -18,12 +18,20 @@ import MobileCTA from "@/components/MobileCTA";
 import Lightbox from "@/components/Lightbox";
 import BookingWizard from "@/components/BookingWizard";
 import SiteScripts from "@/components/SiteScripts";
+import SiteContentData from "@/components/SiteContentData";
 import Chatbot from "@/components/Chatbot";
 import HomeJsonLd from "@/components/HomeJsonLd";
+
+// Runs while the HTML is still loading: a tap on "Book nu", the menu, a car
+// type or the language buttons before the page's script is ready is kept,
+// and SiteScripts.jsx replays the last one as soon as the script is ready,
+// so an early tap is never lost.
+const EARLY_TAPS = "(function(){var q=[];window.__evEarly=q;document.addEventListener('click',function(e){if(window.__evReady)return;var t=e.target&&e.target.closest&&e.target.closest('[data-book],#menuBtn,#carGrid .car,[data-lang],#chatToggle');if(!t)return;e.preventDefault();q.push(t);},true);})();";
 
 export default function Page() {
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: EARLY_TAPS }} />
       <HomeJsonLd />
       <AnnouncementBar />
       <Nav />
@@ -46,6 +54,7 @@ export default function Page() {
       <Lightbox />
       <BookingWizard />
       <Chatbot />
+      <SiteContentData />
       <SiteScripts />
     </>
   );
