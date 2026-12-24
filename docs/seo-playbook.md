@@ -139,3 +139,8 @@ and one per car type (elbil, varebil). Until then: "to check".
   - Changes: removed the 32 templated FAQ paragraphs (DA and EN) and cut CityProcess to two short paragraphs with the same facts and links. Shared text is now 24–51 % (pairwise Jaccard 0.31 → 0.18). Sitemap lastmod is bumped.
   - Also migrated `revalidateTag(tag)` to `revalidateTag(tag, { expire: 0 })`. The single-argument form is deprecated in Next 16.4; the behaviour is unchanged.
   - Caveat: the numbers are small and December demand is seasonal. Confirm with Search Console impressions and position per city query once GSC is readable.
+- 2026-12-24 — SEO pass (data: Vercel Web Analytics; GSC still unreadable, Windsor only selects kestro.dk):
+  - Google-referred visitors recovering: 10 on 23–24 Dec vs 1–2/day 15–22 Dec. Landings 22–24 Dec: home 7, /kontakt 2, /bilvask/helsingoer 1, /bilvask/ringsted 1.
+  - Fixed an hours mismatch: the home contact card's HTML said the old default "Alle dage 15:30 – 22:00" while the AutoWash JSON-LD (from KV) said the real hours (weekend 09:30–20:00 etc.). Crawlers that read HTML only, and AI search, saw both. `Contact.jsx` now renders the hours from KV on the server in the same form as siteInit's applyHoursDisplay (checked equal for three schedules, DA and EN).
+  - City pages: the glued "i <by>kommer vi" (JSX newline, all 10 pages) was fixed earlier today; home + city lastmod bumped to 2026-12-24.
+  - Owner action: the KV FAQ (22 items, admin → FAQ) has 4 near-duplicate pairs: "Hvor lang tid tager det?"/"…vasken?", "Vasker I elbiler?"/"Kan I vaske elbiler og hybridbiler?", the two rain questions, and "Kan dampvask skade lakken?"/"Bruger I kemikalier, der kan skade lakken?". Merge each pair into one answer.
