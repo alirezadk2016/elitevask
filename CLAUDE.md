@@ -65,7 +65,7 @@ Danish is ALWAYS the default language. Every visitor (and every crawler) gets Da
 
 ### Seasonal campaign (snow + discount)
 `src/lib/campaign.js` holds the dates (inclusive, Europe/Copenhagen) and the discount %. While active:
-- `components/HolidaySeason.jsx` (in `layout.js`) shows the snow and the badge. The snow is one canvas with a small physical model (depth of field with sharp, soft and bokeh sprites, a shared gusting wind and per-flake meander). It starts after load + idle and pauses in background tabs. It is not shown on `/admin` or `/portal`, and the snow is skipped under `prefers-reduced-motion`.
+- `components/HolidaySeason.jsx` (in `layout.js`) shows the snow and the badge. The badge is Santa's sleigh: `public/season/santa-sleigh.webp` (AI image, background removed) with `−10 %` as real text over the sleigh's red panel (`.sl-pct`, positioned in % of the image) and a caption below. The snow is one canvas with a small physical model (depth of field with sharp, soft and bokeh sprites, a shared gusting wind and per-flake meander). It starts after load + idle and pauses in background tabs. It is not shown on `/admin` or `/portal`, and the snow is skipped under `prefers-reduced-motion`.
 - The booking wizard summary (`siteInit.js`) shows the discount line.
 - `/api/book` stores the discounted price, still as a plain `"N kr"` string because the admin statistics strip non-digits. The discount itself goes in `booking.discount`, and both e-mails show a "Nytårsrabat" row.
 
