@@ -162,7 +162,9 @@ export default function HolidaySeason() {
   const [on, setOn] = useState(false);
   const [motion, setMotion] = useState(false);
   const [badge, setBadge] = useState(false);
-  const key = `campaign-closed:${CAMPAIGN.id}`;
+  // ":sleigh": the badge was redesigned as Santa's sleigh, so visitors who
+  // closed the earlier plain badge get to see the new one once.
+  const key = `campaign-closed:${CAMPAIGN.id}:sleigh`;
 
   const excluded = pathname.startsWith("/admin") || pathname.startsWith("/portal");
 
