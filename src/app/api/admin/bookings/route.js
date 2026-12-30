@@ -1,4 +1,5 @@
 import { checkBearer } from '@/lib/adminAuth';
+import { emailDate } from '@/lib/emailDate';
 import { emailShell, tr, esc, buildTransport, BOOKING_EMAIL, CONTACT_EMAIL } from '@/lib/mailer';
 import { cphEpoch } from '@/lib/cphTime';
 import {
@@ -283,9 +284,8 @@ export async function PATCH(request) {
     try {
       const transport = buildTransport();
       if (!transport) throw new Error('no smtp');
-      const months = ['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
-      const nice = (d) => { const [, m, dd] = d.split('-'); return `${parseInt(dd)}. ${months[parseInt(m) - 1]}`; };
       const L = moved.lang !== 'en';
+      const nice = (d) => emailDate(d, L ? 'da' : 'en');
       await transport.sendMail({
         from: `"Elite Vask" <${process.env.SMTP_USER || BOOKING_EMAIL}>`,
         to: moved.email,

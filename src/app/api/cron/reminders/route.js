@@ -82,6 +82,7 @@ async function run(request, { dryRun = false } = {}) {
   const reqUrl = new URL(request.url);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_BASE_URL || `${reqUrl.protocol}//${reqUrl.host}`;
   const months = ['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
+  const monthsEn = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
   let sent = 0, skipped = 0, failed = 0;
   for (const b of due) {
@@ -99,7 +100,8 @@ async function run(request, { dryRun = false } = {}) {
 
     const L = b.lang !== 'en';
     const [, m, d] = b.date.split('-');
-    const nice = `${parseInt(d)}. ${months[parseInt(m) - 1]}`;
+    // Danish "31. dec"; English "31 Dec" (English months, no ordinal dot).
+    const nice = L ? `${parseInt(d)}. ${months[parseInt(m) - 1]}` : `${parseInt(d)} ${monthsEn[parseInt(m) - 1]}`;
     // The cron runs the evening before, but a manual trigger can fire any
     // time — so say "i morgen" only when it really is tomorrow.
     const isTomorrow = b.date === tomorrowISO;

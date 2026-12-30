@@ -1,4 +1,5 @@
 import { createHash, timingSafeEqual } from 'crypto';
+import { emailDate } from '@/lib/emailDate';
 import { buildTransport, emailShell, tr, esc, CONTACT_EMAIL, BOOKING_EMAIL } from '@/lib/mailer';
 
 // The slot keys a booking reserved.
@@ -87,7 +88,7 @@ async function sendCancelEmails(data) {
       subject: L ? 'Din booking er annulleret' : 'Your booking has been cancelled',
       html: emailShell({
         title: L ? '❌ Booking annulleret' : '❌ Booking cancelled',
-        preheader: L ? `Din booking den ${fmtDate(data.date)} er annulleret.` : `Your booking on ${fmtDate(data.date)} has been cancelled.`,
+        preheader: L ? `Din booking den ${fmtDate(data.date)} er annulleret.` : `Your booking on ${emailDate(data.date, 'en', { year: true })} has been cancelled.`,
         lang: data.lang || 'da',
         body: `
           <p style="color:#333;margin:0 0 20px;font-size:15px;line-height:1.7">
@@ -95,7 +96,7 @@ async function sendCancelEmails(data) {
             ${L ? 'Vi bekræfter hermed, at din booking er blevet annulleret.' : 'We confirm that your booking has been cancelled.'}
           </p>
           <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-bottom:24px">
-            ${tr(L ? 'Dato & tid' : 'Date & time', `${esc(fmtDate(data.date))} · ${L ? 'kl. ' : ''}${esc(data.time)}`, true)}
+            ${tr(L ? 'Dato & tid' : 'Date & time', `${esc(L ? fmtDate(data.date) : emailDate(data.date, 'en', { year: true }))} · ${L ? 'kl. ' : ''}${esc(data.time)}`, true)}
             ${tr(L ? 'Bil' : 'Car', esc(data.car) || '-')}
             ${tr(L ? 'Pakke' : 'Package', esc(data.pkg) || '-', true)}
           </table>

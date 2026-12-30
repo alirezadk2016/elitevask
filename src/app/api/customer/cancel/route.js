@@ -1,4 +1,5 @@
 import { hashToken, getSession, auditLog } from '@/lib/auth';
+import { emailDate } from '@/lib/emailDate';
 import { isSameOrigin } from '@/lib/csrf';
 import { clientIp } from '@/lib/clientIp';
 import { cphEpoch } from '@/lib/cphTime';
@@ -151,7 +152,7 @@ export async function POST(request) {
           subject: L ? 'Din booking er annulleret – Elite Vask' : 'Your booking has been cancelled – Elite Vask',
           html: emailShell({
             title: L ? '❌ Booking annulleret' : '❌ Booking cancelled',
-            preheader: L ? `Din booking den ${date} kl. ${time} er nu annulleret.` : `Your booking on ${date} at ${time} has been cancelled.`,
+            preheader: L ? `Din booking den ${emailDate(date, 'da')} kl. ${time} er nu annulleret.` : `Your booking on ${emailDate(date, 'en')} at ${time} has been cancelled.`,
             lang: lang || 'da',
             body: `
               <p style="color:#333;margin:0 0 20px;font-size:15px;line-height:1.7">
@@ -159,7 +160,7 @@ export async function POST(request) {
                 ${L ? 'Vi bekræfter, at din booking er annulleret via kundeportalen.' : 'We confirm that your booking has been cancelled via the customer portal.'}
               </p>
               <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-bottom:24px">
-                ${tr(L ? 'Dato & tid' : 'Date & time', `${esc(date)} · ${L ? 'kl. ' : ''}${esc(time)}`, true)}
+                ${tr(L ? 'Dato & tid' : 'Date & time', `${esc(emailDate(date, L ? 'da' : 'en'))} · ${L ? 'kl. ' : ''}${esc(time)}`, true)}
                 ${tr(L ? 'Bil' : 'Car', esc(car) || '-')}
                 ${tr(L ? 'Pakke' : 'Package', esc(pkg) || '-', true)}
               </table>
