@@ -77,6 +77,9 @@ City pages, prices, contact, the gallery and the campaign badge link to `/#vaelg
 - Every other in-page link still scrolls to its section.
 - In all cases the `#…` is removed from the address afterwards. The `#indhold` skip link is left alone.
 
+### Stylesheet self-heal
+`layout.js` has a tiny inline script (`CSS_SELF_HEAL`) in `<head>`: after load, any `/_next/static` stylesheet that came back empty (Chrome keeps an empty sheet for a 404) is fetched again once; if the page is still unstyled (no `--bg` on `:root`) it reloads once per tab session (`sessionStorage["ev-css-reload"]`). It covers network hiccups, tabs restored from an old cached page and CDN-held requests, which otherwise leave the page unstyled.
+
 ### FAQ/Extras nested format
 Always save and read in nested bilingual format: `{da: "...", en: "..."}`. The admin UI uses flat draft fields (`qDa`, `qEn`, `aDa`, `aEn`) internally then saves nested.
 

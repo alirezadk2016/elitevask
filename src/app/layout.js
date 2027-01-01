@@ -97,6 +97,14 @@ const JSONLD = [
 }
 ];
 
+// If a stylesheet did not arrive (a network hiccup, a tab restored from an
+// old cached page, or a request held back by the CDN), the browser shows the
+// page unstyled and never retries. After the page has loaded this re-fetches
+// any /_next/static stylesheet that came back empty (Chrome keeps an empty
+// sheet for a 404, so `sheet` alone is not enough) once, and if the page is still
+// unstyled reloads it once per tab session (no reload loop).
+const CSS_SELF_HEAL = "(function(){var K='ev-css-reload';function styled(){try{return getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()!==''}catch(e){return true}}function heal(){var ls=document.querySelectorAll('link[rel=\\'stylesheet\\']'),bad=[];for(var i=0;i<ls.length;i++){var l=ls[i];if(!/\\/_next\\/static\\//.test(l.href))continue;var n=-1;try{n=l.sheet?l.sheet.cssRules.length:0}catch(e){}if(n===0)bad.push(l)}if(!bad.length&&styled())return;bad.forEach(function(l){var n=document.createElement('link');n.rel='stylesheet';n.href=l.href.split('#')[0]+(l.href.indexOf('?')<0?'?':'&')+'r='+Date.now();l.parentNode.insertBefore(n,l.nextSibling)});setTimeout(function(){if(styled())return;try{if(sessionStorage.getItem(K))return;sessionStorage.setItem(K,'1')}catch(e){return}location.reload()},2500)}if(document.readyState==='complete')setTimeout(heal,0);else window.addEventListener('load',function(){setTimeout(heal,0)})})();";
+
 export default async function RootLayout({ children }) {
   // Reflect the manager-configured opening hours in the business JSON-LD so
   // Google never advertises stale hours after an admin change.
@@ -110,6 +118,7 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="da" className={manrope.variable}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: CSS_SELF_HEAL }} />
         <link rel="privacy-policy" href="https://www.elite-vask.dk/privatpolitik" />
         <link rel="terms-of-service" href="https://www.elite-vask.dk/handelsbetingelser" />
         <meta name="trustpilot-one-time-domain-verification-id" content="3c40dbdd-ba69-4e5f-94e9-55aa98bd97b7" />
