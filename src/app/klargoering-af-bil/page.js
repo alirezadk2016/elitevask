@@ -63,7 +63,7 @@ export default function KlargoeringAfBil() {
             </ul>
 
             <h2>Hvilken pakke skal jeg vælge?</h2>
-            <div className="guide-table-wrap">
+            <div className="guide-table-wrap" tabIndex={0} role="region" aria-label="Tabel">
               <table className="guide-table">
                 <thead><tr><th>Behov</th><th>Pakke</th><th>Pris</th></tr></thead>
                 <tbody>
@@ -116,7 +116,7 @@ export default function KlargoeringAfBil() {
             </ul>
 
             <h2>Which package should I choose?</h2>
-            <div className="guide-table-wrap">
+            <div className="guide-table-wrap" tabIndex={0} role="region" aria-label="Table">
               <table className="guide-table">
                 <thead><tr><th>Need</th><th>Package</th><th>Price</th></tr></thead>
                 <tbody>

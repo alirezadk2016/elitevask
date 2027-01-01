@@ -116,11 +116,11 @@ export default function DampvaskVsTraditionel() {
         </p>
 
         <h2>Sammenligning: dampvask vs. automatvask vs. håndvask</h2>
-        <div className="guide-table-wrap">
+        <div className="guide-table-wrap" tabIndex={0} role="region" aria-label="Tabel">
           <table className="guide-table">
             <thead>
               <tr>
-                <th></th>
+                <th><span className="sr-only">Egenskab</span></th>
                 <th>Dampvask</th>
                 <th>Automatvask</th>
                 <th>Håndvask med slange</th>
@@ -263,11 +263,11 @@ export default function DampvaskVsTraditionel() {
         </p>
 
         <h2>Comparison: steam wash vs. automatic car wash vs. hand wash</h2>
-        <div className="guide-table-wrap">
+        <div className="guide-table-wrap" tabIndex={0} role="region" aria-label="Table">
           <table className="guide-table">
             <thead>
               <tr>
-                <th></th>
+                <th><span className="sr-only">Feature</span></th>
                 <th>Steam wash</th>
                 <th>Automatic car wash</th>
                 <th>Hand wash with hose</th>

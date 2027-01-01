@@ -50,10 +50,10 @@ export default function FaqClient({ items }) {
       {/* ── HEADER ── */}
       <header style={{ borderBottom: "1px solid rgba(255,255,255,.07)", position: "sticky", top: 0, zIndex: 100, background: "rgba(11,19,16,.92)", backdropFilter: "blur(12px)" }}>
         <div style={{ maxWidth: 900, margin: "0 auto", padding: "0 20px", height: 62, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
-          <Link href="/" aria-label="Elite Vask – til forsiden" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
-            <img src="/logo-96.webp" alt="Elite Vask" width="34" height="34" style={{ width: 34, height: 34, borderRadius: 8, objectFit: "cover" }} />
+          <Link href="/" aria-label={lang === "en" ? "Elite Vask mobil bil dampvask – to the front page" : "Elite Vask mobil bil dampvask – til forsiden"} style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none" }}>
+            <img src="/logo-96.webp" alt="" width="34" height="34" style={{ width: 34, height: 34, borderRadius: 8, objectFit: "cover" }} />
             <div className="faq-logo-text" style={{ lineHeight: 1.2 }}>
-              <div style={{ fontSize: 13, fontWeight: 800, color: "#fff", letterSpacing: 1, whiteSpace: "nowrap" }}>ELITE VASK</div>
+              <div style={{ fontSize: 13, fontWeight: 800, color: "#fff", letterSpacing: 1, whiteSpace: "nowrap" }}>ELITE VASK</div>{" "}
               <div className="faq-tagline" style={{ fontSize: 10, color: "#37d278", fontWeight: 600, letterSpacing: 0.5, whiteSpace: "nowrap" }}>MOBIL BIL DAMPVASK</div>
             </div>
           </Link>

@@ -97,12 +97,12 @@ export default async function Kontakt() {
           </a>
           <div className="cl-item cl-item-hours">
             <span className="cl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg></span>
-            <span><span className="lab">Åbningstider</span>
+            <div><span className="lab">Åbningstider</span>
               <div className="hours-grid">
                 {hd.rows.map(([d, tm]) => <div className="hrow" key={d}><span className="hday">{d}</span><span className="htime">{tm}</span></div>)}
                 <div className="hrow hrow-note"><span>eller efter aftale</span></div>
               </div>
-            </span>
+            </div>
           </div>
           <div className="cl-item">
             <span className="cl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg></span>
@@ -179,12 +179,12 @@ export default async function Kontakt() {
           </a>
           <div className="cl-item cl-item-hours">
             <span className="cl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg></span>
-            <span><span className="lab">Opening hours</span>
+            <div><span className="lab">Opening hours</span>
               <div className="hours-grid">
                 {hdEn.rows.map(([d, tm]) => <div className="hrow" key={d}><span className="hday">{d}</span><span className="htime">{tm}</span></div>)}
                 <div className="hrow hrow-note"><span>or by appointment</span></div>
               </div>
-            </span>
+            </div>
           </div>
           <div className="cl-item">
             <span className="cl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg></span>

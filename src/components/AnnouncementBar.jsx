@@ -10,7 +10,7 @@ const HTML = `<!-- ANNOUNCEMENT BAR -->
       <span class="ann-sep">·</span>
       <span class="ann-sub" data-i18n="ann_sub">Ingen forudbetaling – 100% tilfredshedsgaranti</span>
     </span>
-    <a href="https://dk.trustpilot.com/review/elite-vask.dk" target="_blank" rel="noopener" class="ann-tp" aria-label="Se vores anmeldelser på Trustpilot" title="Trustpilot">
+    <a href="https://dk.trustpilot.com/review/elite-vask.dk" target="_blank" rel="noopener" class="ann-tp" aria-label="Se vores anmeldelser – Trustpilot" data-i18n-aria="ann_tp_aria" title="Trustpilot">
       <span class="ann-tp-cta" data-i18n="ann_tp_cta">Se vores anmeldelser</span>
       <span class="ann-tp-word"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect width="24" height="24" rx="3" fill="#00b67a"/><path fill="#fff" d="M12 4.5l1.97 4.78 5.15.42-3.92 3.36 1.2 5.02L12 15.78 7.6 18.5l1.2-5.02L4.88 9.7l5.15-.42z"/></svg>Trustpilot</span>
       <span class="ann-tp-stars" aria-hidden="true">

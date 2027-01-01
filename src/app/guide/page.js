@@ -72,7 +72,7 @@ export default function GuidePage() {
             Er du i tvivl om hvor du skal starte, så læs <a href="/guide/hvor-ofte" style={{ color: "var(--green)" }}>hvor ofte du bør vaske bilen</a>.
             Kører du meget om vinteren, er <a href="/guide/salt-og-lak" style={{ color: "var(--green)" }}>guiden om vejsalt og lak</a> den vigtigste.
             Og vil du vide hvorfor vi bruger damp frem for spuleslange, forklarer vi
-            forskellen i <a href="/guide/dampvask-vs-traditionel" style={{ color: "var(--green)" }}>dampvask vs. traditionel bilvask</a>.
+            forskellen i <a href="/guide/dampvask-vs-traditionel" style={{ color: "var(--green)", textDecoration: "underline" }}>dampvask vs. traditionel bilvask</a>.
           </p>
         </div>
         <div className="guide-index-grid">
@@ -116,7 +116,7 @@ export default function GuidePage() {
             If you are unsure where to start, read <a href="/guide/hvor-ofte" style={{ color: "var(--green)" }}>how often you should wash your car</a>.
             If you drive a lot in winter, <a href="/guide/salt-og-lak" style={{ color: "var(--green)" }}>the guide to road salt and paint</a> is the most important one.
             And if you want to know why we use steam rather than a hose, we explain
-            the difference in <a href="/guide/dampvask-vs-traditionel" style={{ color: "var(--green)" }}>steam wash vs. traditional car wash</a>.
+            the difference in <a href="/guide/dampvask-vs-traditionel" style={{ color: "var(--green)", textDecoration: "underline" }}>steam wash vs. traditional car wash</a>.
           </p>
         </div>
         <div className="guide-index-grid">

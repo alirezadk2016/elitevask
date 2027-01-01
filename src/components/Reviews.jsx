@@ -55,7 +55,7 @@ const TAILBLOCK = `
         <span data-i18n="rev_maps">Se på Google Maps</span>
       </a>
     </div>
-    <a href="https://dk.trustpilot.com/review/elite-vask.dk" target="_blank" rel="noopener" class="rev-tp" aria-label="Se vores anmeldelser på Trustpilot">
+    <a href="https://dk.trustpilot.com/review/elite-vask.dk" target="_blank" rel="noopener" class="rev-tp" aria-label="Eller anmeld os på Trustpilot" data-i18n-aria="rev_tp_aria">
       <span class="rev-tp-or" data-i18n="rev_or">Eller anmeld os på</span>
       <span class="rev-tp-brand"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect width="24" height="24" rx="3" fill="#00b67a"/><path fill="#fff" d="M12 4.5l1.97 4.78 5.15.42-3.92 3.36 1.2 5.02L12 15.78 7.6 18.5l1.2-5.02L4.88 9.7l5.15-.42z"/></svg>Trustpilot</span>
       <span class="rev-tp-stars" aria-hidden="true">

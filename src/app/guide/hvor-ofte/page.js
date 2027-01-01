@@ -98,7 +98,7 @@ export default function HvorOfte() {
         </ul>
 
         <h2>Sammenfatning: vaskehyppighed efter årstid</h2>
-        <div className="guide-table-wrap">
+        <div className="guide-table-wrap" tabIndex={0} role="region" aria-label="Tabel">
           <table className="guide-table">
             <thead>
               <tr><th>Periode</th><th>Anbefalet hyppighed</th><th>Primær trussel</th></tr>
@@ -190,7 +190,7 @@ export default function HvorOfte() {
         </ul>
 
         <h2>Summary: washing frequency by season</h2>
-        <div className="guide-table-wrap">
+        <div className="guide-table-wrap" tabIndex={0} role="region" aria-label="Table">
           <table className="guide-table">
             <thead>
               <tr><th>Period</th><th>Recommended frequency</th><th>Main threat</th></tr>

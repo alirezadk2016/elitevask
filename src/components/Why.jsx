@@ -53,7 +53,7 @@ const HTML = `<!-- WHY -->
     <div class="steam-table-wrap">
       <table class="steam-table">
         <caption data-i18n="stt_cap">Dampvask hos dig sammenlignet med en vaskehal</caption>
-        <thead><tr><th scope="col"></th><th scope="col" data-i18n="stt_h1">Elite Vask dampvask</th><th scope="col" data-i18n="stt_h2">Typisk vaskehal</th></tr></thead>
+        <thead><tr><th scope="col"><span class="sr-only" data-i18n="stt_h0">Egenskab</span></th><th scope="col" data-i18n="stt_h1">Elite Vask dampvask</th><th scope="col" data-i18n="stt_h2">Typisk vaskehal</th></tr></thead>
         <tbody>
           <tr><th scope="row" data-i18n="stt_r1">Vand pr. bil</th><td data-i18n="stt_r1a">1–3 liter</td><td data-i18n="stt_r1b">ca. 140 liter spildevand*</td></tr>
           <tr><th scope="row" data-i18n="stt_r2">Børster og højtryk</th><td data-i18n="stt_r2a">Nej</td><td data-i18n="stt_r2b">Ofte</td></tr>

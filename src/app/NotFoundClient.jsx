@@ -11,7 +11,7 @@ export default function NotFoundClient() {
   return (
     <div style={{ minHeight: "100dvh", background: "#0b1310", color: "#e9f1ec", fontFamily: "Manrope, system-ui, sans-serif", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "40px 24px", textAlign: "center" }}>
       <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", marginBottom: 40 }}>
-        <img src="/logo-96.webp" alt="Elite Vask" width="40" height="40" style={{ width: 40, height: 40, borderRadius: 10, objectFit: "cover" }} />
+        <img src="/logo-96.webp" alt="" width="40" height="40" style={{ width: 40, height: 40, borderRadius: 10, objectFit: "cover" }} />
         <span style={{ fontSize: 15, fontWeight: 800, color: "#fff", letterSpacing: 1 }}>ELITE VASK</span>
       </Link>
 

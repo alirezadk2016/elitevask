@@ -50,7 +50,7 @@ export default function GalleriPage() {
           Udvendigt handler det mest om at fjerne vejsalt, insekter og trafikfilm
           uden at trække ridser i lakken. Vil du vide hvorfor den forskel betyder
           noget, forklarer vi det i{" "}
-          <a href="/guide/dampvask-vs-traditionel" style={{ color: "var(--green)" }}>
+          <a href="/guide/dampvask-vs-traditionel" style={{ color: "var(--green)", textDecoration: "underline" }}>
             dampvask vs. traditionel bilvask
           </a>.
         </p>
@@ -76,7 +76,7 @@ export default function GalleriPage() {
           On the outside it is mostly about removing road salt, insects and traffic
           film without scratching the paint. If you want to know why that difference
           matters, we explain it in{" "}
-          <a href="/guide/dampvask-vs-traditionel" style={{ color: "var(--green)" }}>
+          <a href="/guide/dampvask-vs-traditionel" style={{ color: "var(--green)", textDecoration: "underline" }}>
             steam wash vs. traditional car wash
           </a>.
         </p>
